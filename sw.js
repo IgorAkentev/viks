@@ -1,4 +1,4 @@
-const CACHE = 'viks-shell-v3';
+const CACHE = 'viks-shell-v4';
 const STATIC = 'viks-static-v1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -17,8 +17,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(fetch(r).then(res => {
-    const copy = res.clone();
-    caches.open(CACHE).then(c => c.put('./', copy)).catch(() => {});
+    if (res.ok && !/\/@[^/]*$|404/.test(new URL(u).pathname)) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./', copy)).catch(() => {}); }
     return res;
   }).catch(() => caches.match('./').then(m => m || new Response('<h3 style="font-family:sans-serif;color:#fff;background:#0b0a14;padding:40px">Нет интернета. Viks откроется, как появится сеть.</h3>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))));
 });

@@ -2725,6 +2725,232 @@ html.rm .psvg *{animation:none!important}
 .gs-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#ffffff10;flex:none}
 .adm .tiles i{font-style:normal}
 .av.fr-fr_friend{box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px #22d3ee,0 0 0 7px #a78bfa,0 0 14px #22d3ee88!important}
+/* ===== 2.42 design ===== */
+/* bubble shapes */
+html.bub-cloud .bub:not(.circ):not(.jumbo):not(.stk){border-radius:26px/22px!important;padding:9px 15px 7px}
+html.bub-cloud .m.new .bub:not(.jumbo):not(.stk){animation:bubCloud .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes bubCloud{0%{transform:translateY(14px) scale(.6);opacity:0;filter:blur(4px)}60%{transform:translateY(-3px) scale(1.04);opacity:1;filter:none}100%{transform:none}}
+html.bub-leaf .m.mine .bub:not(.circ):not(.jumbo):not(.stk){border-radius:20px 4px 20px 20px!important}
+html.bub-leaf .m:not(.mine) .bub:not(.circ):not(.jumbo):not(.stk){border-radius:4px 20px 20px 20px!important}
+html.bub-leaf .m.new .bub:not(.jumbo):not(.stk){animation:bubLeaf .42s cubic-bezier(.2,1.2,.4,1) both}
+html.bub-leaf .m.mine.new .bub{transform-origin:100% 0}html.bub-leaf .m:not(.mine).new .bub{transform-origin:0 0}
+@keyframes bubLeaf{0%{transform:rotate(-8deg) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+html.bub-ios .bub:not(.circ):not(.jumbo):not(.stk){border-radius:19px!important;position:relative}
+html.bub-ios .bub:not(.circ):not(.jumbo):not(.stk):not(:has(.pic,.vid,.albub,video,img.pic)){overflow:visible}
+html.bub-ios .m.tail .bub:not(.circ):not(.jumbo):not(.stk):not(.albub):not(.cardb):not(:has(.pic,.vid,video))::after{content:'';position:absolute;bottom:0;width:16px;height:18px;pointer-events:none}
+html.bub-ios .m.mine.tail .bub:not(.circ):not(.jumbo):not(.stk)::after{right:-6px;background:var(--accent3);-webkit-mask:radial-gradient(circle at 100% 0,transparent 15px,#000 15.5px);mask:radial-gradient(circle at 100% 0,transparent 15px,#000 15.5px);clip-path:inset(0 0 0 0 round 0 0 0 8px)}
+html.bub-ios .m:not(.mine).tail .bub:not(.circ):not(.jumbo):not(.stk)::after{left:-6px;background:rgba(40,34,70,.72);-webkit-mask:radial-gradient(circle at 0 0,transparent 15px,#000 15.5px);mask:radial-gradient(circle at 0 0,transparent 15px,#000 15.5px)}
+html.light.bub-ios .m:not(.mine).tail .bub::after{background:rgba(255,255,255,.92)}
+html.bub-ios .m.new .bub:not(.jumbo):not(.stk){animation:bubIos .38s cubic-bezier(.3,1.5,.5,1) both}
+html.bub-ios .m.mine.new .bub{transform-origin:100% 100%}html.bub-ios .m:not(.mine).new .bub{transform-origin:0 100%}
+@keyframes bubIos{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+html.bub-pill .m.new .bub:not(.jumbo):not(.stk){animation:bubPill .4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bubPill{0%{transform:scaleX(.2) scaleY(.7);opacity:0}100%{transform:none;opacity:1}}
+html.bub-square .m.new .bub:not(.jumbo):not(.stk){animation:bubSq .3s steps(4) both}
+@keyframes bubSq{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+/* emoji images */
+img.emj{width:1.25em;height:1.25em;vertical-align:-.28em;margin:0 .04em;display:inline-block;object-fit:contain}
+.ep-prev img.emj{width:30px;height:30px}
+/* avatar shapes */
+html.avs-squircle .av:not(.avx){border-radius:32%!important}
+html.avs-hex .av:not(.avx){border-radius:0!important;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+html.avs-heart .av:not(.avx){border-radius:0!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 3 52 3 30 3 14 15 4 29 4c9 0 16 5 21 12 5-7 12-12 21-12 14 0 26 10 26 26 0 22-17 40-47 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 3 52 3 30 3 14 15 4 29 4c9 0 16 5 21 12 5-7 12-12 21-12 14 0 26 10 26 26 0 22-17 40-47 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html.avs-flower .av:not(.avx){border-radius:0!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2c9 0 14 9 17 14 6-2 16-4 21 3s1 16-2 21c5 3 13 9 12 18s-11 12-16 13c0 6-2 16-10 19s-16-3-20-7c-4 4-12 10-20 7s-10-13-10-19c-6-1-15-4-16-13s7-15 12-18c-3-5-7-14-2-21s15-5 21-3C36 11 41 2 50 2z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2c9 0 14 9 17 14 6-2 16-4 21 3s1 16-2 21c5 3 13 9 12 18s-11 12-16 13c0 6-2 16-10 19s-16-3-20-7c-4 4-12 10-20 7s-10-13-10-19c-6-1-15-4-16-13s7-15 12-18c-3-5-7-14-2-21s15-5 21-3C36 11 41 2 50 2z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* icon styles */
+html.ic-fill .tabbar svg [stroke]:not([fill="#fff"]),html.ic-fill .tabbar svg path,html.ic-fill .top .icon-btn svg path,html.ic-fill .top .icon-btn svg rect,html.ic-fill .top .icon-btn svg circle{fill:currentColor;fill-opacity:.32}
+html.ic-fill .set-row .ic{border-radius:50%!important;background:linear-gradient(135deg,var(--accent),var(--accent3))!important;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 40%,transparent)}
+html.ic-bubbly .tabbar button svg,html.ic-bubbly .top .icon-btn svg{stroke-width:3!important;filter:drop-shadow(0 3px 0 #0005)}
+html.ic-bubbly .tabbar button svg *,html.ic-bubbly .top .icon-btn svg *{stroke-width:3!important}
+html.ic-bubbly .tabbar button.on svg{animation:icBob 1.4s ease-in-out infinite}
+html.ic-bubbly .set-row .ic{border-radius:16px!important;font-size:20px;box-shadow:inset 0 -4px 0 #0003,0 3px 0 #0004;transform:rotate(-4deg)}
+html.ic-bubbly .set-row:active .ic{transform:scale(.85) rotate(6deg)}
+@keyframes icBob{0%,100%{transform:translateY(0) scale(1.1)}50%{transform:translateY(-3px) scale(1.18)}}
+html.ic-neon .tabbar button svg,html.ic-neon .top .icon-btn svg{filter:drop-shadow(0 0 3px var(--accent2)) drop-shadow(0 0 8px var(--accent))}
+html.ic-neon .tabbar button.on{color:#fff!important;text-shadow:0 0 8px var(--accent2)}
+html.ic-neon .set-row .ic{background:#0b0a14!important;border:1.5px solid var(--accent2);box-shadow:0 0 8px color-mix(in srgb,var(--accent2) 60%,transparent),inset 0 0 6px color-mix(in srgb,var(--accent2) 40%,transparent)}
+html.light.ic-neon .set-row .ic{background:#fff!important}
+/* density */
+html.dens-cozy #msgs .m{margin-top:6px}html.dens-cozy #msgs .bub:not(.circ):not(.jumbo):not(.stk){padding:11px 16px 9px;font-size:calc(var(--fs) + 1.5px);line-height:1.5}
+html.dens-compact #msgs .m{margin-top:0!important}html.dens-compact #msgs .m.fr{margin-top:3px!important}html.dens-compact #msgs .bub:not(.circ):not(.jumbo):not(.stk){padding:5px 10px 4px;font-size:calc(var(--fs) - 1px);line-height:1.3}
+html.dens-irc #msgs .m{justify-content:flex-start!important;margin:0!important;padding:1px 10px}
+html.dens-irc #msgs .m .spacer,html.dens-irc #msgs .m>div:not(.bub):has(.av){display:none}
+html.dens-irc #msgs .bub:not(.circ):not(.jumbo):not(.stk):not(.gamebub):not(.cardb){background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:1px 0!important;max-width:100%!important;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13.5px;color:var(--txt,#e9e6f6)}
+html.dens-irc #msgs .bub[data-who]::before{content:'[' attr(data-t) '] ' attr(data-who) ': ';font-weight:800;color:var(--accent2);white-space:pre}
+html.dens-irc #msgs .m.mine .bub[data-who]::before{color:#34d399}
+html.dens-irc #msgs .bub .ft,html.dens-irc #msgs .bub .who{display:none!important}
+html.light.dens-irc #msgs .bub{color:#1d1a28}
+/* 3d tilt */
+html.tilt #msgs .bub:not(.circ){transform:perspective(700px) rotateY(calc(var(--tx,0) * 5deg)) rotateX(calc(var(--ty,0) * -4deg));box-shadow:calc(var(--tx,0) * -7px) calc(4px + var(--ty,0) * -6px) 16px #0006!important;transition:transform .2s ease-out,box-shadow .2s ease-out}
+html.tilt .hub .hc,html.tilt .prem-card,html.tilt .set-group{transform:perspective(900px) rotateY(calc(var(--tx,0) * 4deg)) rotateX(calc(var(--ty,0) * -3deg));transition:transform .25s ease-out}
+html.tilt .hub .hc{box-shadow:calc(var(--tx,0) * -10px) calc(8px + var(--ty,0) * -8px) 24px #0007}
+html.tilt #chatList .row .av{box-shadow:calc(var(--tx,0) * -5px) calc(4px + var(--ty,0) * -4px) 12px #0007}
+/* chat / folder colors */
+#chatList .row.ccol{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 22%,transparent),transparent 70%)!important;box-shadow:inset 3px 0 0 var(--cc)}
+#chatList .row.ccol .name{color:color-mix(in srgb,var(--cc) 45%,#fff)}
+html.light #chatList .row.ccol .name{color:color-mix(in srgb,var(--cc) 70%,#000)}
+#main.ccol>.top{box-shadow:inset 0 -2px 0 var(--cc),0 10px 30px -10px color-mix(in srgb,var(--cc) 55%,transparent)}
+#main.ccol>.top::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 30%,transparent),transparent);pointer-events:none;z-index:-1}
+.ccpick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 14px}
+.ccpick button{width:42px;height:42px;border-radius:50%;border:3px solid transparent;box-shadow:0 4px 12px #0005;transition:transform .15s}
+.ccpick button.on{border-color:#fff;transform:scale(1.12)}
+.ccpick button.none{background:#ffffff12;font-size:18px}
+/* per-chat font */
+#main[style*="--mfont"] #msgs .bub,#main[style*="--mfont"] #ta{font-family:var(--mfont)}
+.fontpick{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.fontpick button{flex:none;padding:10px 14px;border-radius:14px;background:#ffffff10;font-size:17px;white-space:nowrap}
+.fontpick button.on{background:var(--accent);color:#fff}
+/* typing styles */
+.tbub .bb.ts-wave{gap:3px;padding:10px 14px}
+.tbub .bb.ts-wave i{width:4px!important;height:14px!important;border-radius:3px!important;background:linear-gradient(var(--accent2),var(--accent))!important;animation:tsWave 1s ease-in-out infinite!important}
+.tbub .bb.ts-wave i:nth-child(2){animation-delay:.12s!important}.tbub .bb.ts-wave i:nth-child(3){animation-delay:.24s!important}.tbub .bb.ts-wave i:nth-child(4){animation-delay:.36s!important}.tbub .bb.ts-wave i:nth-child(5){animation-delay:.48s!important}
+@keyframes tsWave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.tbub .bb.ts-pen{gap:6px;padding:8px 14px}
+.tbub .bb.ts-pen .pn{font-size:18px;display:inline-block;animation:tsPen .5s ease-in-out infinite alternate;transform-origin:20% 90%}
+.tbub .bb.ts-pen .ln{width:38px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent2) 0 var(--p,0%),#ffffff22 var(--p,0%));animation:tsLine 1.6s linear infinite}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes tsPen{from{transform:translateX(-4px) rotate(-12deg)}to{transform:translateX(4px) rotate(8deg)}}
+@keyframes tsLine{to{--p:100%}}
+.tbub .bb.ts-cat{padding:4px 12px;position:relative;gap:0;align-items:flex-end}
+.tbub .bb.ts-cat .ct{font-size:22px;display:inline-block;animation:tsCat .32s ease-in-out infinite alternate}
+.tbub .bb.ts-cat .kb{font-size:18px;margin-left:-4px;display:inline-block;animation:tsKb .16s ease-in-out infinite alternate}
+@keyframes tsCat{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-3px) rotate(6deg)}}
+@keyframes tsKb{to{transform:translateY(1px)}}
+.tbub .bb.ts-heart .hh{font-size:16px;display:inline-block;animation:tsHeart .9s ease-in-out infinite}
+.tbub .bb.ts-heart .hh:nth-child(2){animation-delay:.15s}.tbub .bb.ts-heart .hh:nth-child(3){animation-delay:.3s}
+@keyframes tsHeart{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+/* photo app bg */
+#appBgL b.pbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(26px) brightness(.5) saturate(1.35);transform:scale(1.12);display:none}
+html.photobg #appBgL b.pbg{display:block}
+html.photobg #appBgL i{display:none}
+html.photobg.light #appBgL b.pbg{filter:blur(26px) brightness(1.15) saturate(1.2) opacity(.7)}
+html.photobg #appBgL{display:block!important}
+html.photobg #tabChats,html.photobg .tab{background:transparent}
+.pbg-pv{height:150px;border-radius:18px;background-size:cover;background-position:center;margin:6px 0 12px;position:relative;overflow:hidden}
+.pbg-pv::after{content:'Так будет выглядеть';position:absolute;inset:auto 10px 10px auto;background:#0008;padding:5px 10px;border-radius:10px;font-size:12px;font-weight:700;color:#fff}
+/* settings preview tiles */
+.dz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 0 10px}
+.dz-grid button{padding:12px 6px;border-radius:16px;background:#ffffff0d;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:inherit}
+.dz-grid button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.dz-grid .pv{width:44px;height:44px;display:grid;place-items:center;font-size:22px}
+html.light .dz-grid button{background:#0000000a}
+.avx.avp-circle{border-radius:50%}.avx.avp-squircle{border-radius:32%}.avx.avp-hex{border-radius:0;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.avx.avp-heart{border-radius:0;-webkit-mask:var(--hm) center/100% 100% no-repeat;mask:var(--hm) center/100% 100% no-repeat}
+.avx.avp-flower{border-radius:0;-webkit-mask:var(--fm) center/100% 100% no-repeat;mask:var(--fm) center/100% 100% no-repeat}
+/* ===== 2.43 ===== */
+.call-masks{position:absolute;left:0;right:0;bottom:150px;z-index:20;display:flex;justify-content:center;padding:0 10px}
+.call-masks .fxbar{background:#0009;border-radius:22px;padding:6px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:94vw}
+/* viks camera */
+.vcam{position:fixed;inset:0;z-index:140;background:#000;display:flex;flex-direction:column;color:#fff;padding:var(--safe-t,0) 0 calc(var(--safe-b,0px) + 8px)}
+.vc-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:10px}
+.vc-top b{font-size:16px}
+.vc-x,.vc-dual{width:40px;height:40px;border-radius:50%;background:#ffffff1a;font-size:17px;color:#fff;display:grid;place-items:center}
+.vc-dual{font-size:20px}.vc-dual.on{background:linear-gradient(135deg,var(--accent),var(--accent3));box-shadow:0 0 16px var(--accent)}
+.vc-stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;min-height:0}
+.vc-stage canvas{max-width:100%;max-height:100%;border-radius:22px;grid-area:1/1}
+.vc-stage canvas.mirror{transform:scaleX(-1)}
+.vc-stage .vc-frame{pointer-events:none;width:auto}
+.vc-hint{text-align:center;font-weight:800;font-size:18px;min-height:0;text-shadow:0 2px 10px #000}
+.vc-tabs{display:flex;justify-content:center;gap:6px;padding:8px 0 4px}
+.vc-tabs button{padding:7px 14px;border-radius:16px;background:#ffffff14;color:#fff;font-weight:700;font-size:13px}
+.vc-tabs button.on{background:#fff;color:#000}
+.vc-tools{min-height:52px;display:flex;justify-content:center}
+.vc-tools .fxbar{max-width:100vw}
+.vc-bot{display:flex;align-items:center;justify-content:space-around;padding:8px 20px 4px}
+.vc-shot{width:76px;height:76px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #000,0 0 0 9px #fff;transition:transform .12s}
+.vc-shot:active{transform:scale(.88)}
+.vc-flip{width:52px;height:52px;border-radius:50%;background:#ffffff1f;font-size:22px;color:#fff}
+.vc-flash{position:absolute;inset:0;background:#fff;z-index:5;animation:vcFlash .4s ease-out forwards;pointer-events:none}
+@keyframes vcFlash{from{opacity:.95}to{opacity:0}}
+.vc-edit{position:absolute;inset:0;background:#0b0a14;z-index:6;display:flex;flex-direction:column;padding:var(--safe-t,0) 0 calc(var(--safe-b,0px) + 10px);animation:fadeUp .25s}
+.vc-ewrap{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;min-height:0;margin:0 10px;touch-action:none}
+.vc-ewrap img{max-width:100%;max-height:100%;border-radius:18px;user-select:none;-webkit-user-drag:none}
+.vc-st{position:absolute;font-size:44px;line-height:1;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(0 3px 6px #0007);white-space:nowrap}
+.vc-st:not(:has(*)){font-weight:800}
+.vc-hint2{font-size:11.5px;color:#fff9;text-align:center;padding:8px 10px 4px}
+.vc-stbar{display:flex;gap:4px;overflow-x:auto;padding:6px 10px 6px 0;scrollbar-width:none;flex:1}
+.vc-stbar button{flex:none;font-size:28px;width:46px;height:46px;border-radius:14px;background:#ffffff10}
+.vc-tb{flex:none;margin-left:10px;width:46px;height:46px;border-radius:14px;background:#ffffff1f;color:#fff;font-weight:900;font-size:18px}
+.vc-send{display:flex;gap:8px;padding:8px 12px 0}.vc-send .btn{flex:1;margin:0}
+/* capsules */
+.call .btns:has(>div:nth-child(5)){gap:10px}.call .btns:has(>div:nth-child(5)) button{width:56px;height:56px;font-size:23px}.call .btns:has(>div:nth-child(5)) .lbl{font-size:11px}
+.dz-grid .pv{width:auto;min-width:44px}.dz-grid .tbub .bb{transform:scale(.82)}.dz-grid .tbub .bb.ts-pen .ln{width:22px}
+textarea.vta{background:#ffffff0d!important;color:inherit!important;border:1px solid var(--line,#ffffff1a)!important;border-radius:16px!important;padding:12px 14px!important;font:inherit;font-size:15px;outline:none}
+html.light textarea.vta{background:#0000000a!important}
+#msgs .bub.cardb:has(.cap-card,.anv-card){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;filter:none!important}
+#msgs .bub.cardb:has(.cap-card,.anv-card) .ft{position:absolute;right:10px;bottom:6px;color:#fffa}
+.cap-card,.anv-card{padding-bottom:22px!important}
+.cap-card{min-width:220px;padding:14px 14px 12px;border-radius:18px;background:radial-gradient(120% 90% at 20% 0%,#7c3aed66,transparent 60%),linear-gradient(160deg,#1e1b4b,#0f0c24);border:1px solid #a78bfa44;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cap-card::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#a78bfa22,transparent 30%);animation:capSpin 6s linear infinite}
+.cap-card>*{position:relative}
+@keyframes capSpin{to{transform:rotate(1turn)}}
+.cap-ic{font-size:40px;animation:capBob 2.4s ease-in-out infinite}
+.cap-ic.big{font-size:64px}
+@keyframes capBob{50%{transform:translateY(-4px) rotate(-6deg)}}
+.cap-card b{font-size:15px}.cap-card small{opacity:.75;font-size:12px}
+.cap-cd{margin-top:6px;padding:6px 14px;border-radius:12px;background:#ffffff14;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.cap-btn{margin-top:8px;padding:9px 20px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font-weight:900;box-shadow:0 6px 20px #ec489966;animation:capPulse 1.4s ease-in-out infinite}
+@keyframes capPulse{50%{transform:scale(1.06)}}
+.cap-card.open{background:radial-gradient(120% 90% at 50% 0%,#f59e0b55,transparent 60%),linear-gradient(160deg,#4c1d95,#1e1b4b)}
+.cap-peek{margin-top:4px;font-size:11.5px;color:#fff9;text-decoration:underline}
+.cap-seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.cap-seg button,.cap-date{padding:8px 12px;border-radius:12px;background:#ffffff10;font-weight:700;font-size:13px;color:inherit;border:0}
+.cap-seg button.on,.cap-date.on{background:var(--accent);color:#fff}
+.cap-open{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cap-img{max-width:100%;max-height:50vh;border-radius:16px;margin-top:8px}
+.cap-txt{white-space:pre-wrap;font-size:16px;line-height:1.5;padding:14px;border-radius:16px;background:#ffffff0d;margin-top:8px;width:100%;text-align:left}
+/* challenge */
+.hub .hc.ch{background:linear-gradient(160deg,#f43f5e55,#f59e0b33)}
+.ch-hero{text-align:center;padding:4px 0 12px}.ch-hero .ch-e{font-size:56px;animation:capBob 2.4s ease-in-out infinite}.ch-hero h3{margin:6px 0 0}.ch-hero small{color:var(--muted);font-weight:700}
+.ch-done{padding:14px;border-radius:16px;background:#22c55e22;font-weight:800;text-align:center;margin-bottom:10px}
+.ch-feed{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.ch-ans{background:#ffffff0a;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ch-ans .ch-h{display:flex;align-items:center;gap:8px;cursor:pointer}.ch-ans .ch-h b{flex:1;font-size:14px}.ch-ans .ch-h small{color:var(--muted)}
+.ch-ans img{width:100%;max-height:340px;object-fit:cover;border-radius:12px}
+.ch-ans .ch-t{font-size:14.5px;white-space:pre-wrap}
+/* public page */
+.pub-pg{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;overflow:auto;transition:opacity .3s,transform .3s}
+.pub-pg.out{opacity:0;transform:scale(1.04)}
+.pub-bg{position:fixed;inset:0;background:radial-gradient(60% 50% at 20% 10%,#7c3aed88,transparent),radial-gradient(60% 50% at 90% 90%,#ec489966,transparent),#0b0a14;z-index:-1}
+.pub-card{width:min(420px,100%);background:#ffffff0d;border:1px solid #ffffff1a;border-radius:28px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;text-align:center;padding:0 22px 22px;color:#fff;box-shadow:0 30px 80px #0008;animation:fadeUp .5s}
+.pub-cover{height:130px;margin:0 -22px;background-size:cover;background-position:center}
+.pub-cover.def{background:linear-gradient(135deg,#7c3aed,#ec4899,#f59e0b)}
+.pub-av{margin-top:-56px;display:flex;justify-content:center}.pub-av .av{box-shadow:0 0 0 5px #15122a,0 10px 30px #0008}
+.pub-card h2{margin:12px 0 2px;font-size:24px}
+.pub-prem{margin-left:6px;background:linear-gradient(135deg,#fde047,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pub-un{color:#fff9;font-weight:700}
+.pub-bio{margin:12px 0 0;line-height:1.5;color:#fffd;white-space:pre-wrap}
+.pub-vibe{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:14px;background:#ffffff14;font-weight:700}
+.pub-since{margin-top:12px;font-size:13px;color:#fff9}
+.pub-go{margin-top:18px!important;font-size:17px;padding:15px!important}
+.pub-foot{display:block;margin-top:10px;color:#fff8}
+.pub-link{padding:12px 14px;border-radius:14px;background:#ffffff10;font-family:'JetBrains Mono',monospace;font-size:13px;word-break:break-all;cursor:pointer;text-align:center}
+/* night talk */
+#main .nsky{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(80% 50% at 80% 0%,#3b2a7a55,transparent 70%),radial-gradient(60% 40% at 10% 100%,#1e3a8a44,transparent 70%),linear-gradient(#050414,#0a0820 60%,#120b2a);overflow:hidden}
+#main.night #msgs{background:transparent!important}
+#main.night canvas.livewall{display:none!important}
+#main .nsky i{position:absolute;display:block}
+#main .nsky .moon{top:calc(90px + var(--safe-t,0px));right:28px;width:46px;height:46px;border-radius:50%;box-shadow:inset -12px 4px 0 0 #ffe9b0;filter:drop-shadow(0 0 18px #ffe9b088);transform:rotate(-20deg)}
+#main .nsky .st1,#main .nsky .st2{inset:0;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 42%,#fff,transparent),radial-gradient(1.6px 1.6px at 46% 12%,#fff,transparent),radial-gradient(1px 1px at 63% 33%,#fff,transparent),radial-gradient(1.3px 1.3px at 78% 58%,#fff,transparent),radial-gradient(1px 1px at 88% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 9% 68%,#fff,transparent),radial-gradient(1px 1px at 35% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 56% 70%,#fff,transparent),radial-gradient(1px 1px at 92% 85%,#fff,transparent),radial-gradient(1px 1px at 20% 92%,#fff,transparent),radial-gradient(1.2px 1.2px at 70% 8%,#fff,transparent);animation:nTw 4s ease-in-out infinite alternate}
+#main .nsky .st2{transform:translate(4%,6%) scale(1.1);animation-delay:-2s;opacity:.7}
+@keyframes nTw{from{opacity:.35}to{opacity:1}}
+#main .nsky .shoot{top:20%;left:-10%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;transform:rotate(18deg);opacity:0;animation:nShoot 9s ease-in 3s infinite}
+@keyframes nShoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}2%{opacity:1}10%{opacity:0;transform:translate(70vw,23vw) rotate(18deg)}100%{opacity:0}}
+#main.night .m.mine .bub{filter:saturate(.75) brightness(.9)}
+#main.night .m:not(.mine) .bub:not(.circ):not(.jumbo):not(.stk):not(.sk){background-color:rgba(28,24,58,.8)!important}
+.nchip{position:absolute;left:50%;top:calc(78px + var(--safe-t,0px));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:18px;background:#1a1640cc;border:1px solid #ffffff1a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12.5px;font-weight:800;color:#e0dcff;animation:fadeUp .5s}
+.nchip button{width:28px;height:28px;border-radius:50%;background:#ffffff14;font-size:14px}
+.nchip button.on{background:#a78bfa;box-shadow:0 0 12px #a78bfa}
+/* anniversaries */
+.anv-ic{margin-left:5px;display:inline-block;animation:capBob 1.6s ease-in-out infinite}
+.anv{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px}
+.anv-avs{display:flex;align-items:center;gap:10px}.anv-avs span{font-size:34px;animation:capPulse 1.2s ease-in-out infinite}
+.anv h2{margin:8px 0 0;font-size:22px;background:linear-gradient(135deg,#fde047,#ec4899,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anv small{color:var(--muted)}
+.anv-stats{display:flex;gap:10px;margin:12px 0 14px;width:100%}
+.anv-stats>div{flex:1;padding:12px 6px;border-radius:16px;background:#ffffff0d;display:flex;flex-direction:column}.anv-stats b{font-size:22px}.anv-stats small{font-size:11.5px}
+.anv .btn{width:100%}
+.anv-card{min-width:210px;padding:16px;border-radius:18px;text-align:center;display:flex;flex-direction:column;gap:3px;color:#fff;background:radial-gradient(100% 80% at 50% 0%,#fde04755,transparent),linear-gradient(150deg,#ec4899,#7c3aed);box-shadow:0 10px 30px #ec489955;cursor:pointer}
+.anv-card .anv-e{font-size:44px;animation:capPulse 1.2s ease-in-out infinite}.anv-card b{font-size:16px}.anv-card small{opacity:.9}
 </style>
 </head>
 <body>
@@ -3378,7 +3604,7 @@ function renderMsgs(scroll) {
     const firstOfRun = !prev || prev.sender_id !== m.sender_id || new Date(prev.created_at).toDateString() !== d.toDateString();
     const sender = profiles.get(m.sender_id);
     const isCirc = !m.deleted && m.kind === 'circle';
-    const skn = !m.deleted && (m.kind || 'text') === 'text' && !m.image_url && !m.poll && !m.game && m.body && !/^(♫|🎵 listen:|📺 watch:|✦gift:|🎁|📍|👤 contact:|🛍gift:|🪙send:|📅ev:|🌙gn:|☀️gm:|🐾pet:)/.test(m.body) && sender && sender.bubble ? ' sk sk-' + sender.bubble.slice(3) : '';
+    const skn = !m.deleted && (m.kind || 'text') === 'text' && !m.image_url && !m.poll && !m.game && m.body && !/^(♫|🎵 listen:|📺 watch:|✦gift:|🎁|📍|👤 contact:|🛍gift:|🪙send:|📅ev:|🌙gn:|☀️gm:|🐾pet:|🕰cap:|🎉anniv:)/.test(m.body) && sender && sender.bubble ? ' sk sk-' + sender.bubble.slice(3) : '';
     const bub = el('div', { class: 'bub' + (m.deleted ? ' del' : '') + (isCirc ? ' circ' : '') + skn });
     if (current.is_group && !current.is_channel && !mine && firstOfRun) bub.append(el('div', { class: 'who', style: 'color:' + (sender?.name_color || nameColor(m.sender_id)) }, ngn(sender, sender?.display_name || '…'), decor(sender)));
     if (!m.deleted && m.fwd_from) bub.append(el('div', { class: 'fwd' }, '↪️ Переслано от ' + (profiles.get(m.fwd_from)?.display_name || '…')));
@@ -3406,6 +3632,8 @@ function renderMsgs(scroll) {
       else if (m.body && (m.kind || 'text') === 'text' && /^📅ev:/.test(m.body)) bub.append(evCard(m));
       else if (m.body && (m.kind || 'text') === 'text' && /^(🌙gn:|☀️gm:)/.test(m.body)) { bub.classList.add('cardb'); bub.append(gnCard(m)); }
       else if (m.body && (m.kind || 'text') === 'text' && /^🐾pet:/.test(m.body)) { bub.classList.add('cardb'); bub.append(petCard(m)); }
+      else if (m.body && (m.kind || 'text') === 'text' && /^🕰cap:/.test(m.body)) { bub.classList.add('cardb'); bub.append(capCard(m)); }
+      else if (m.body && (m.kind || 'text') === 'text' && /^🎉anniv:/.test(m.body)) { bub.classList.add('cardb'); bub.append(annivCard(m)); }
       else if (m.body && (m.kind || 'text') === 'text' && /^✦gift:\d+$/.test(m.body)) { bub.classList.add('giftb'); const dd = +m.body.split(':')[1]; bub.append(el('div', { class: 'gift-card', onclick: ev => { ev.stopPropagation(); if (!mine) premGiftShow(dd); else premFx('👑', true); } }, animEmoji('🎁'), el('b', {}, 'Viks Premium в подарок!'), el('small', {}, 'на ' + dd + ' ' + plural(dd, 'день', 'дня', 'дней') + ' ✦'))); if (!mine && typeof m.id === 'number' && Date.now() - new Date(m.created_at) < 3 * 864e5) { try { if (!localStorage.getItem('viks-pg-' + m.id)) { localStorage.setItem('viks-pg-' + m.id, 1); setTimeout(() => premGiftShow(dd), 600); } } catch {} } }
       else if (m.body && (m.kind || 'text') === 'text' && GEO_RE.test(m.body)) bub.append(locEl(m.body));
       else if (m.body && (m.kind || 'text') === 'text' && /^🛰 live:/.test(m.body)) bub.append(liveLocEl(m));
@@ -3751,7 +3979,7 @@ async function openGroupInfo(c) {
 
 
 /* ================= SETTINGS & UPDATES ================= */
-const APP_VERSION = '2.41.0';
+const APP_VERSION = '2.43.0';
 const TK1 = (() => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 16 11" width="15" height="11"><path d="M1.5 6l3 3 6.5-7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; return t.content; })();
 const TK2 = (() => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 20 11" width="18" height="11"><path d="M1.5 6l3 3 6.5-7.5M8 8.5l.8.6 6.7-7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; return t.content; })();
 const APP_THEMES = {
@@ -3972,6 +4200,7 @@ function buildSettings(s, close) {
         avatar(me.display_name, me.avatar_url, 46), el('div', { class: 'tx' }, el('b', {}, me.display_name), el('small', {}, '@' + me.username + ' · изменить профиль')), el('div', { class: 'val' }, '›'))),
       el('div', { class: 'set-title' }, 'Оформление'),
       el('div', { class: 'set-group' },
+        catRow('💅', '#ec489933', 'Студия оформления', 'Пузыри, эмодзи, аватарки, иконки, звуки — с превью', () => { close(); setTimeout(lookStudio, 30); }),
         el('div', { class: 'set-row', style: 'cursor:default;padding-bottom:0' }, el('div', { class: 'ic', style: 'background:#a855f733' }, '✨'), el('div', { class: 'tx' }, el('b', {}, 'Темы приложения'), el('small', {}, 'Цвета, фон и живые обои одним тапом'))),
         appThemeRow(sw),
         el('div', { class: 'set-row', style: 'cursor:default' }, el('div', { class: 'ic', style: 'background:#6366f133' }, '🌓'), el('div', { class: 'tx' }, el('b', {}, 'Тема'), el('small', {}, 'авто: светлая днём, тёмная вечером')), modeSeg),
@@ -3981,11 +4210,13 @@ function buildSettings(s, close) {
         el('div', { class: 'set-row', style: 'cursor:default;padding-bottom:0' }, el('div', { class: 'ic', style: 'background:#22c1c333' }, '🖼'), el('div', { class: 'tx' }, el('b', {}, 'Обои чата'))),
         walls,
         cycleRow('🎭', '#f43f5e33', 'Готовые темы', null, null, () => { close(); setTimeout(presetSheet, 30); }),
-        cycleRow('💬', '#8b5cf633', 'Форма пузырей', 'bubble', { round: 'Круглые', tail: 'С хвостиком', square: 'Квадратные', pill: 'Таблетки' }),
+        cycleRow('💬', '#8b5cf633', 'Форма пузырей', 'bubble', BUB_SHAPES),
         cycleRow('🫧', '#0ea5e933', 'Пузыри собеседника', 'theirs', { glass: 'Стекло', dark: 'Тёмные', tint: 'Цветные', light: 'Светлые' }),
         cycleRow('🔤', '#eab30833', 'Шрифт', 'font', Object.fromEntries(Object.entries(FONTS).map(([k, f]) => [k, f.name]))),
         cycleRow('💎', '#8b5cf633', 'Стиль интерфейса', 'uiStyle', { glass: 'Liquid Glass', classic: 'Классика' }),
         cycleRow('🎩', '#8b5cf633', 'Шапки', 'headV', { new: 'Новые', old: 'Старые' }),
+        toggleRow('🌙', '#6366f133', 'Ночной разговор', 'С полуночи до 5 утра чат становится уютным: звёзды, луна и тихая музыка по кнопке', 'nightTalk', v => { setTimeout(nightApply, 0); return v; }),
+        toggleRow('🎉', '#f59e0b33', 'Годовщины', 'Viks напомнит: «Месяц / 100 дней / год, как вы общаетесь!»', 'anniv'),
         toggleRow('🫧', '#22c55e33', 'Онлайн-пузыри на главной', 'Друзья в сети плавают пузырями — тапни, чтобы открыть чат', 'onBub', () => renderChats()),
         toggleRow('🎆', '#f59e0b33', 'Эффекты по словам', '«С днём рождения», «люблю», «пиу пиу», «с новым годом» — на весь экран', 'wordFx'),
         toggleRow('🌧', '#0ea5e933', 'Делиться погодой', 'Друзья увидят в чате дождь или снег, как у тебя (только погода, без места)', 'shareWx'),
@@ -4051,7 +4282,7 @@ $('#setBtn').onclick = () => switchTab('Settings');
 let rec = null, playing = null, storiesT = null;
 const mediaNodes = new Map();
 const fmtDur = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-const msgLabel = m => (m.kind || 'text') === 'text' && /^🐾pet:/.test(m.body || '') ? '🐾 ' + ((PET_MSG[(m.body || '').slice(5).trim()] || [])[1] || 'Питомец') : (m.kind || 'text') === 'text' && /^🌙gn:/.test(m.body || '') ? '🌙 Спокойной ночи' : (m.kind || 'text') === 'text' && /^☀️gm:/.test(m.body || '') ? '☀️ Доброе утро' : (m.kind || 'text') === 'text' && /^📅ev:/.test(m.body || '') ? '📅 Событие' : (m.kind || 'text') === 'text' && /^🛍gift:/.test(m.body || '') ? '🎁 Подарок из магазина' : (m.kind || 'text') === 'text' && /^🪙send:/.test(m.body || '') ? '🪙 Перевод виксов' : (m.kind || 'text') === 'text' && /^♫pl:/.test(m.body || '') ? '📚 Плейлист' : (m.kind || 'text') === 'text' && /^♫au:/.test(m.body || '') ? '🎵 ' + (muParse(m.body).title || 'Трек') : (m.kind || 'text') === 'text' && /^✦gift:\d+$/.test(m.body || '') ? '🎁 Viks Premium в подарок' : (m.kind || 'text') === 'text' && /^🎵 listen:/.test(m.body || '') ? '🎵 ' + (m.body.split('|')[1] || 'Трек') : (m.kind || 'text') === 'text' && /^📺 watch:/.test(m.body || '') ? '📺 Совместный просмотр' : m.kind === 'sea' ? '🚢 Морской бой' : m.kind === 'rps' ? '✊ Камень-ножницы-бумага' : (m.kind || 'text') === 'text' && m.body && /^e2e:/.test(m.body) ? '🔐 Зашифрованное сообщение' : (m.kind || 'text') === 'text' && m.body && /^🛰 live:/.test(m.body) ? '🛰 Делится местом' : (m.kind || 'text') === 'text' && m.body && /^📍 geo:/.test(m.body) ? '📍 Геолокация' : m.kind === 'voice' ? '🎤 Голосовое' : m.kind === 'circle' ? '⭕ Кружок' : m.kind === 'video' ? '🎬 ' + (m.body || 'Видео') : m.kind === 'file' ? '📎 ' + (m.file_name || 'Файл') : m.kind === 'sticker' ? (m.body || 'Стикер') : m.kind === 'call' ? '📞 ' + (m.body || 'Звонок') : m.kind === 'poll' ? '📊 ' + (m.body || 'Опрос') : m.kind === 'game' ? (m.body || '🎲') + ' Игра' : m.kind === 'ttt' ? '❌⭕ Крестики-нолики' : m.kind === 'system' ? '⏱ ' + (m.body || '') : m.image_url ? '📷 ' + (m.body || 'Фото') : (m.body || '');
+const msgLabel = m => (m.kind || 'text') === 'text' && /^🕰cap:/.test(m.body || '') ? '🕰 Капсула времени' : (m.kind || 'text') === 'text' && /^🎉anniv:/.test(m.body || '') ? '🎉 Годовщина' : (m.kind || 'text') === 'text' && /^🐾pet:/.test(m.body || '') ? '🐾 ' + ((PET_MSG[(m.body || '').slice(5).trim()] || [])[1] || 'Питомец') : (m.kind || 'text') === 'text' && /^🌙gn:/.test(m.body || '') ? '🌙 Спокойной ночи' : (m.kind || 'text') === 'text' && /^☀️gm:/.test(m.body || '') ? '☀️ Доброе утро' : (m.kind || 'text') === 'text' && /^📅ev:/.test(m.body || '') ? '📅 Событие' : (m.kind || 'text') === 'text' && /^🛍gift:/.test(m.body || '') ? '🎁 Подарок из магазина' : (m.kind || 'text') === 'text' && /^🪙send:/.test(m.body || '') ? '🪙 Перевод виксов' : (m.kind || 'text') === 'text' && /^♫pl:/.test(m.body || '') ? '📚 Плейлист' : (m.kind || 'text') === 'text' && /^♫au:/.test(m.body || '') ? '🎵 ' + (muParse(m.body).title || 'Трек') : (m.kind || 'text') === 'text' && /^✦gift:\d+$/.test(m.body || '') ? '🎁 Viks Premium в подарок' : (m.kind || 'text') === 'text' && /^🎵 listen:/.test(m.body || '') ? '🎵 ' + (m.body.split('|')[1] || 'Трек') : (m.kind || 'text') === 'text' && /^📺 watch:/.test(m.body || '') ? '📺 Совместный просмотр' : m.kind === 'sea' ? '🚢 Морской бой' : m.kind === 'rps' ? '✊ Камень-ножницы-бумага' : (m.kind || 'text') === 'text' && m.body && /^e2e:/.test(m.body) ? '🔐 Зашифрованное сообщение' : (m.kind || 'text') === 'text' && m.body && /^🛰 live:/.test(m.body) ? '🛰 Делится местом' : (m.kind || 'text') === 'text' && m.body && /^📍 geo:/.test(m.body) ? '📍 Геолокация' : m.kind === 'voice' ? '🎤 Голосовое' : m.kind === 'circle' ? '⭕ Кружок' : m.kind === 'video' ? '🎬 ' + (m.body || 'Видео') : m.kind === 'file' ? '📎 ' + (m.file_name || 'Файл') : m.kind === 'sticker' ? (m.body || 'Стикер') : m.kind === 'call' ? '📞 ' + (m.body || 'Звонок') : m.kind === 'poll' ? '📊 ' + (m.body || 'Опрос') : m.kind === 'game' ? (m.body || '🎲') + ' Игра' : m.kind === 'ttt' ? '❌⭕ Крестики-нолики' : m.kind === 'system' ? '⏱ ' + (m.body || '') : m.image_url ? '📷 ' + (m.body || 'Фото') : (m.body || '');
 const EXT = { 'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/mpeg': 'mp3', 'video/webm': 'webm', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'image/jpeg': 'jpg' };
 function nameColor(id) { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ['#ff8a80', '#ffb74d', '#ffd54f', '#81c784', '#4dd0e1', '#82a8ff', '#b39dff', '#f48fb1'][h % 8]; }
 function syncComposer() {
@@ -4665,6 +4896,8 @@ function attachMenu() {
     el('button', { onclick: () => { close(); setTimeout(eventCreator, 30); } }, '📅 Событие'),
     el('button', { onclick: () => { close(); setTimeout(() => gnSend(new Date().getHours() >= 5 && new Date().getHours() < 16 ? 'gm' : 'gn'), 30); } }, new Date().getHours() >= 5 && new Date().getHours() < 16 ? '☀️ Доброе утро — открытка' : '🌙 Спокойной ночи — открытка'),
     current && !current.is_group && !current.saved ? el('button', { onclick: () => { close(); setTimeout(petSheet, 30); } }, '🧸 Наш питомец') : null,
+    el('button', { onclick: () => { close(); setTimeout(() => viksCamera(camSend, { noStory: false }), 30); } }, '📸 Камера Viks'),
+    el('button', { onclick: () => { close(); setTimeout(capsuleCreator, 30); } }, '🕰 Капсула времени'),
     el('button', { onclick: () => { close(); setTimeout(gamesSheet, 30); } }, '🎲 Игры'),
     el('button', { onclick: () => { close(); sendLocation(); } }, '📍 Геолокация'),
     el('button', { onclick: () => { close(); setTimeout(liveLocSheet, 30); } }, '🛰 Делиться местом вживую'),
@@ -5013,7 +5246,7 @@ function setCallButtons(kind) {
   if (call.video) {
     const cam = el('button', { onclick: () => { const tr = call?.local?.getVideoTracks()[0]; if (!tr) return; tr.enabled = !tr.enabled; cam.classList.toggle('on2', !tr.enabled); cam.textContent = tr.enabled ? '📹' : '🚫'; } }, '📹');
     const flip = el('button', { onclick: () => flipCam(call, call.view.lv) }, '🔄');
-    b.append(lbl(cam, 'Камера'), lbl(flip, 'Повернуть'));
+    b.append(lbl(cam, 'Камера'), lbl(flip, 'Повернуть'), lbl(el('button', { onclick: () => callMasks(call, call.view.lv) }, '🎭'), 'Маски'));
   }
   b.append(lbl(el('button', { class: 'end', onclick: () => endCall(true) }, '📵'), 'Завершить'));
   call.view.ui.querySelector('.cmin')?.remove(); call.view.ui.append(el('button', { class: 'cmin', title: 'Свернуть', onclick: () => { call.view.ui.classList.add('hid'); islandTick(); } }, '⌄'));
@@ -5112,7 +5345,7 @@ function endCall(notify, why = 'end') {
   stopRing(); clearTimeout(c.noAns); clearInterval(c.timer); clearTimeout(c.dcT);
   if (c.out && c.msgId && c.t0) sb.from('messages').update({ game: { ok: true, dur: Math.round((Date.now() - c.t0) / 1000) } }).eq('id', c.msgId).then(() => {});
   try { c.pc && c.pc.close(); } catch {}
-  try { c.local && c.local.getTracks().forEach(t => t.stop()); } catch {}
+  try { stopCallMasks(c); c.local && c.local.getTracks().forEach(t => t.stop()); } catch {}
   try { c.audio.srcObject = null; } catch {}
   c.view?.ui.remove();
   if (c.layer && c.layer.open) c.layer.close();
@@ -5548,10 +5781,10 @@ function drawFolderChips() {
   box.innerHTML = '';
   folderOrder = items.map(x => x[0]);
   const fc = settings.folderCards !== false; box.classList.toggle('fcards', fc);
-  items.forEach(([k, l], idx) => { const n = k === 'all' ? chats.filter(c => c.unread > 0 && !c.muted && !c.archived).length : unread(k); if (!fc) { box.append(el('button', { class: 'fchip' + (curFolder === k ? ' on' : ''), onclick: () => { curFolder = k; renderChats(); } }, l, n && k !== 'all' ? el('b', {}, String(n)) : null)); return; }
+  items.forEach(([k, l], idx) => { const n = k === 'all' ? chats.filter(c => c.unread > 0 && !c.muted && !c.archived).length : unread(k); if (!fc) { box.append(el('button', { 'data-f': k, class: 'fchip' + (curFolder === k ? ' on' : ''), onclick: () => { curFolder = k; renderChats(); } }, l, n && k !== 'all' ? el('b', {}, String(n)) : null)); return; }
     const FI = { all: '💬', __dm: '👤', __grp: '👥', __ch: '📢', __arch: '🗄', __hidden: '🙈' }; const em = (l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u) || [])[1]; const ic = FI[k] || em || '📁'; const lb = l.replace(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u, '');
     const FC = ['linear-gradient(135deg,#7c3aed,#6366f1)', 'linear-gradient(135deg,#0ea5e9,#22d3ee)', 'linear-gradient(135deg,#f97316,#f43f5e)', 'linear-gradient(135deg,#10b981,#84cc16)', 'linear-gradient(135deg,#ec4899,#a855f7)', 'linear-gradient(135deg,#eab308,#f97316)', 'linear-gradient(135deg,#64748b,#334155)'];
-    box.append(el('button', { class: 'fchip card' + (curFolder === k ? ' on' : ''), style: '--fc:' + (k === '__arch' ? FC[6] : FC[idx % 6]), onclick: () => { curFolder = k; hap(6); renderChats(); } }, el('span', { class: 'fi' }, ic), el('span', { class: 'fl' }, lb), n ? el('b', {}, String(n)) : null)); });
+    box.append(el('button', { 'data-f': k, class: 'fchip card' + (curFolder === k ? ' on' : ''), style: '--fc:' + (k === '__arch' ? FC[6] : FC[idx % 6]), onclick: () => { curFolder = k; hap(6); renderChats(); } }, el('span', { class: 'fi' }, ic), el('span', { class: 'fl' }, lb), n ? el('b', {}, String(n)) : null)); });
   const on = box.querySelector('.fchip.on'); if (on) box.scrollTo({ left: on.offsetLeft - box.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
 }
 async function memberUpd(c, patch, msg) {
@@ -5907,7 +6140,7 @@ async function joinGroupCall(c) {
   const mic = el('button', { onclick: () => { const tr = local.getAudioTracks()[0]; if (!tr) return; tr.enabled = !tr.enabled; mic.classList.toggle('on2', !tr.enabled); mic.textContent = tr.enabled ? '🎙' : '🔇'; } }, '🎙');
   const cam = el('button', { class: 'on2', onclick: () => { const tr = gcall?.local.getVideoTracks()[0]; if (!tr) { toast('Камера недоступна'); return; } tr.enabled = !tr.enabled; gcall.camOn = tr.enabled; cam.classList.toggle('on2', !tr.enabled); cam.textContent = tr.enabled ? '📹' : '🚫'; gcall.tiles.get(me.id)?.classList.toggle('camon', tr.enabled); gcBroadcast({ t: 'cam', on: tr.enabled }); } }, '🚫');
   const flip = el('button', { onclick: () => flipCam(gcall, gcall.tiles.get(me.id)?.querySelector('video')) }, '🔄');
-  btns.append(lbl(mic, 'Микрофон'), lbl(cam, 'Камера'), lbl(flip, 'Повернуть'), lbl(el('button', { class: 'end', onclick: () => gcall?.layer.close() }, '📵'), 'Выйти'));
+  btns.append(lbl(mic, 'Микрофон'), lbl(cam, 'Камера'), lbl(flip, 'Повернуть'), lbl(el('button', { onclick: () => { if (!gcall.camOn) { toast('Сначала включи камеру 📹'); return; } callMasks(gcall, gcall.tiles.get(me.id)?.querySelector('video')); } }, '🎭'), 'Маски'), lbl(el('button', { class: 'end', onclick: () => gcall?.layer.close() }, '📵'), 'Выйти'));
   await gcWatch.ch.track({ name: me.display_name, at: Date.now() });
   gcBroadcast({ t: 'hello' });
   drawGcBar();
@@ -5959,7 +6192,7 @@ function leaveGroupCall() {
   try { gcWatch?.ch.send({ type: 'broadcast', event: 'sig', payload: { t: 'bye', from: me.id } }); } catch {}
   try { gcWatch?.ch.untrack(); } catch {}
   for (const x of g.peers.values()) try { x.pc.close(); } catch {}
-  g.local.getTracks().forEach(t => t.stop()); g.ui.remove();
+  stopCallMasks(g); g.local.getTracks().forEach(t => t.stop()); g.ui.remove();
   if (!current || current.chat_id !== g.chatId) { if (gcWatch && gcWatch.chatId === g.chatId) { sb.removeChannel(gcWatch.ch); gcWatch = null; } }
   else setTimeout(drawGcBar, 500);
 }
@@ -6215,8 +6448,10 @@ function renderSettingsRoot() {
     el('div', { class: 'set-group' }, catRow('<span style="font-size:17px;color:#fff">✦</span>', 'linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6)', 'Viks Premium', isPremium() ? 'Активен ✅ · стикеры с эффектами' : 'Премиум-стикеры, ИИ, ×2 виксов · за виксы', premiumPage)),
     el('div', { class: 'set-group' },
       catRow(SI.user, 'linear-gradient(135deg,#3b9cff,#1d6fe0)', 'Аккаунт', 'Имя, аватарка, статус, «О себе»', () => openMyProfile()),
+      catRow('<span style="font-size:17px">🌐</span>', 'linear-gradient(135deg,#22c55e,#0ea5e9)', 'Профиль-сайт', 'Твоя страница по ссылке — даже без Viks', myPageSheet),
       catRow('<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>', 'linear-gradient(135deg,#38bdf8,#2563eb)', 'Избранное', 'Заметки и сохранённые сообщения', openSaved),
       catRow(SI.brush, 'linear-gradient(135deg,#ffb340,#f97316)', 'Оформление', 'Темы, обои, пузыри, шрифт', () => openSettingsPage('appearance')),
+      catRow('<span style="font-size:17px">💅</span>', 'linear-gradient(135deg,#ec4899,#a855f7)', 'Студия оформления', 'Пузыри, эмодзи, аватарки, иконки, звуки', lookStudio),
       catRow(SI.lock, 'linear-gradient(135deg,#4ade80,#16a34a)', 'Конфиденциальность', 'Онлайн, звонки, пин-код, блокировки', () => openSettingsPage('privacy')),
       catRow(SI.bell, 'linear-gradient(135deg,#ff6b81,#e11d48)', 'Уведомления и звуки', 'Пуши, звуки, вибрация', () => openSettingsPage('notif')),
       catRow(SI.chat, 'linear-gradient(135deg,#60a5fa,#6366f1)', 'Настройки чатов', 'Отправка, папки, архив', () => openSettingsPage('chats')),
@@ -6463,6 +6698,7 @@ function storyChoice() {
   sheet((s, close) => s.append(el('h3', {}, 'Новая история'), el('div', { class: 'menu' },
     el('button', { onclick: () => { close(); setTimeout(() => addStory(), 30); } }, '🖼 Фото или видео'),
     el('button', { onclick: () => { close(); setTimeout(() => storyEditor(null, async b => { const f = new File([b], 'story.jpg', { type: 'image/jpeg' }); addStory(f); }), 30); } }, '✍️ Текстовая история'),
+    el('button', { onclick: () => { close(); setTimeout(() => viksCamera(camSend, { noChat: true, facing: 'user' }), 30); } }, '📸 Камера Viks — маски и рамки'),
     el('button', { onclick: () => { close(); setTimeout(startLive, 30); } }, '🔴 Начать эфир'))));
 }
 function storyEditor(srcBlob, onDone) {
@@ -9901,7 +10137,7 @@ addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLower
   addEventListener('deviceorientation', e => { if (!settings.appBg || settings.reduceMotion || e.gamma == null || pend) return; pend = requestAnimationFrame(() => { pend = null; L.style.translate = (Math.max(-1, Math.min(1, e.gamma / 35)) * 16).toFixed(1) + 'px ' + (Math.max(-1, Math.min(1, (e.beta - 45) / 35)) * 12).toFixed(1) + 'px'; }); }, { passive: true });
 })();
 /* hub widgets */
-const HUB_KEYS = [['ai', '🤖 Викс ИИ'], ['on', '🟢 В сети'], ['wx', '🌤 Погода'], ['mu', '🎵 Музыка'], ['vx', '🪙 Виксы'], ['fire', '🔥 Серии'], ['bd', '🎂 Днюхи'], ['map', '🗺 Карта'], ['feed', '✨ Лента']];
+const HUB_KEYS = [['ai', '🤖 Викс ИИ'], ['ch', '🎯 Челлендж дня'], ['on', '🟢 В сети'], ['wx', '🌤 Погода'], ['mu', '🎵 Музыка'], ['vx', '🪙 Виксы'], ['fire', '🔥 Серии'], ['bd', '🎂 Днюхи'], ['map', '🗺 Карта'], ['feed', '✨ Лента']];
 const WX = { 0: '☀️', 1: '🌤', 2: '⛅', 3: '☁️', 45: '🌫', 48: '🌫', 51: '🌦', 53: '🌦', 55: '🌧', 61: '🌧', 63: '🌧', 65: '🌧', 71: '🌨', 73: '🌨', 75: '❄️', 77: '🌨', 80: '🌦', 81: '🌧', 82: '⛈', 85: '🌨', 86: '❄️', 95: '⛈', 96: '⛈', 99: '⛈' };
 let wxCache = null;
 async function wxLoad(force) {
@@ -9919,7 +10155,7 @@ function hubExtras(hub) {
   const t = mus.q[mus.i];
   const mu = el('div', { class: 'hc mu', onclick: () => t ? muFull() : (switchTab('Music'), muWave()) }, el('div', { class: 'glow', style: 'background:#ec4899' }), el('div', { class: 'hh' }, '🎵 Музыка', el('small', {}, t ? (mus.a.paused ? '⏸' : '▶') : '')), el('div', { class: 'hb' }, t ? [el('div', { style: 'font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis' }, t.title), el('div', { class: 'sub' }, muArtist(t))] : [el('div', { class: 'big' }, '🌊'), el('div', { class: 'sub' }, 'Включить «Мою волну»')]));
   const vx = el('div', { class: 'hc vx', onclick: () => shopPage() }, el('div', { class: 'glow', style: 'background:#f59e0b' }), el('div', { class: 'hh' }, '🪙 Виксы', el('small', {}, 'магазин ›')), el('div', { class: 'hb' }, el('div', { class: 'big' }, vix.bal != null ? String(vix.bal) : '…'), el('div', { class: 'sub' }, vix.st && vix.st.can_daily ? '🎁 бонус дня ждёт!' : vix.st && vix.st.spin_free ? '🎡 бесплатный спин' : 'копи и трать')));
-  hub.append(wx, mu, vx);
+  hub.append(wx, mu, vx); try { hub.append(chCard()); } catch {}
   const byKey = new Map(); [...hub.children].forEach(c => { const k = HUB_KEYS.find(([k]) => c.classList.contains(k)); if (k) byKey.set(k[0], c); });
   const order = (settings.hubOrder && settings.hubOrder.length ? settings.hubOrder : HUB_KEYS.map(k => k[0])).concat(HUB_KEYS.map(k => k[0])).filter((k, i, a) => a.indexOf(k) === i);
   const hid = new Set(settings.hubHidden || []);
@@ -11155,13 +11391,659 @@ function achRow(p) {
   return box;
 }
 
+
+/* ================= 2.42 DESIGN ================= */
+Object.entries({ emojiStyle: 'native', avShape: 'circle', icStyle: 'line', density: 'normal', tilt3d: false, typeStyle: 'dots', sndTheme: 'custom', photoBg: false, folderColors: {} }).forEach(([k, v]) => { if (settings[k] === undefined) settings[k] = v; });
+Object.assign(FONTS, {
+  type: { name: 'Машинка', css: "'Special Elite'", url: 'https://fonts.googleapis.com/css2?family=Special+Elite&display=swap' },
+  rubik: { name: 'Жирный', css: "'Rubik'", url: 'https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap' },
+  comfy: { name: 'Мягкий', css: "'Comfortaa'", url: 'https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap' },
+  pacifico: { name: 'Курсив', css: "'Marck Script'", url: 'https://fonts.googleapis.com/css2?family=Marck+Script&display=swap' },
+});
+function loadFont(k) { const F = FONTS[k]; if (F && F.url && !document.querySelector(`link[data-font="${k}"]`)) document.head.append(el('link', { rel: 'stylesheet', href: F.url, 'data-font': k })); return F; }
+const BUB_SHAPES = { round: 'Круглые', tail: 'С хвостиком', ios: 'Как в iPhone', cloud: 'Облачка', leaf: 'Острые', square: 'Квадратные', pill: 'Таблетки' };
+const EMOJI_STYLES = { native: 'Системные', apple: 'Apple', google: 'Google', twitter: 'Twitter', facebook: 'Facebook', anim: 'Живые ✨' };
+const AV_SHAPES = { circle: 'Круг', squircle: 'Сквиркл', hex: 'Соты', heart: 'Сердечко', flower: 'Цветочек' };
+const IC_STYLES = { line: 'Контурные', fill: 'Заливные', bubbly: 'Пузатые', neon: 'Неон' };
+const DENSITY = { cozy: 'Уютная', normal: 'Обычная', compact: 'Компактная', irc: 'Как в IRC' };
+const TYPE_STYLES = { dots: 'Точки', wave: 'Волна', pen: 'Карандашик', cat: 'Котик', heart: 'Сердечки' };
+const SND_THEMES = { custom: 'Свой набор', iphone: 'Как iPhone', bit8: '8-бит', drops: 'Капли', anime: 'Аниме' };
+
+/* --- html classes --- */
+const _applySettings242 = applySettings;
+applySettings = function () {
+  _applySettings242();
+  const H = document.documentElement;
+  ['bub-ios', 'bub-cloud', 'bub-leaf'].forEach(k => H.classList.remove(k));
+  if (['ios', 'cloud', 'leaf'].includes(settings.bubble)) H.classList.add('bub-' + settings.bubble);
+  [...H.classList].filter(k => /^(avs|ic|dens)-/.test(k)).forEach(k => H.classList.remove(k));
+  if (settings.avShape && settings.avShape !== 'circle') H.classList.add('avs-' + settings.avShape);
+  if (settings.icStyle && settings.icStyle !== 'line') H.classList.add('ic-' + settings.icStyle);
+  if (settings.density && settings.density !== 'normal') H.classList.add('dens-' + settings.density);
+  if (settings.density === 'irc') loadFont('mono');
+  H.classList.toggle('tilt', !!settings.tilt3d && !settings.reduceMotion);
+  let pimg = null; if (settings.photoBg) { try { pimg = localStorage.getItem('viks-appbg-img'); } catch {} }
+  H.classList.toggle('photobg', !!pimg);
+  const pb = document.querySelector('#appBgL b.pbg'); if (pb && pimg && pb.dataset.u !== String(pimg.length)) { pb.style.backgroundImage = `url(${pimg})`; pb.dataset.u = pimg.length; }
+  if (pimg && settings.photoAccent && !(settings.accentHex && me && isPremium())) { const r = H.style, hh = hexHue(settings.photoAccent); r.setProperty('--accent', settings.photoAccent); r.setProperty('--accent2', hsl(hh, .85, .75)); r.setProperty('--accent3', hsl(hh + 35, .75, .55)); r.setProperty('--mine', hsl(hh, .6, .42)); }
+};
+(() => { const L = $('#appBgL'); if (L && !L.querySelector('b.pbg')) L.prepend(el('b', { class: 'pbg' })); })();
+applySettings();
+
+/* --- emoji styles --- */
+const EMJ_RE = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
+function emjImg(g) {
+  const st = settings.emojiStyle, cps = [...g].map(c => c.codePointAt(0).toString(16));
+  if (st === 'anim') {
+    const code = cps.filter(x => x !== '200d' || true).join('_'), alt = code.replace(/_fe0f/g, '');
+    const im = el('img', { class: 'emj', alt: g, draggable: 'false', loading: 'lazy', src: `https://fonts.gstatic.com/s/e/notoemoji/latest/${code}/512.webp` });
+    let t = 0; im.onerror = () => { if (!t && alt !== code) { t = 1; im.src = `https://fonts.gstatic.com/s/e/notoemoji/latest/${alt}/512.webp`; } else if (t < 2) { t = 2; const set = 'google', k = cps.filter(x => x !== 'fe0f').join('-'); im.src = `https://cdn.jsdelivr.net/npm/emoji-datasource-${set}@16.0.0/img/${set}/64/${k}.png`; } else im.replaceWith(g); };
+    return im;
+  }
+  const a = cps.join('-'), b = cps.filter(x => x !== 'fe0f').join('-');
+  const tries = [...new Set([a, b, b + '-fe0f'])], url = k => `https://cdn.jsdelivr.net/npm/emoji-datasource-${st}@16.0.0/img/${st}/64/${k}.png`;
+  let i = 0; const im = el('img', { class: 'emj', alt: g, draggable: 'false', loading: 'lazy', src: url(tries[0]) });
+  im.onerror = () => { i++; if (i < tries.length) im.src = url(tries[i]); else im.replaceWith(g); };
+  return im;
+}
+function emojify(text) {
+  const st = settings.emojiStyle || 'native'; if (st === 'native' || !text || !EMJ_RE.test(text)) return text;
+  const f = document.createDocumentFragment(); let buf = '';
+  for (const g of graphemes(text)) { if (EMJ_RE.test(g) && !/^[0-9#*]/.test(g)) { if (buf) { f.append(buf); buf = ''; } f.append(emjImg(g)); } else buf += g; }
+  if (buf) f.append(buf); return f;
+}
+const _linkify242 = linkify;
+linkify = function (text) {
+  const f = _linkify242(text);
+  if ((settings.emojiStyle || 'native') === 'native') return f;
+  [...f.childNodes].forEach(n => { if (n.nodeType === 3 && EMJ_RE.test(n.data)) n.replaceWith(emojify(n.data)); });
+  return f;
+};
+
+/* --- IRC density: who + time on bubbles; chat color tint --- */
+const _renderMsgs242 = renderMsgs;
+renderMsgs = function (scroll) {
+  _renderMsgs242(scroll);
+  if (settings.density !== 'irc' || !current) return;
+  const byId = new Map(msgs.map(m => [String(m.id), m]));
+  document.querySelectorAll('#msgs .m[data-id]').forEach(r => { const m = byId.get(r.dataset.id), b = r.querySelector('.bub'); if (!m || !b) return; b.dataset.who = m.sender_id === me.id ? (me.display_name || 'я').split(' ')[0] : ((profiles.get(m.sender_id)?.display_name || '…').split(' ')[0]); b.dataset.t = hm(new Date(m.created_at)); });
+};
+
+/* --- per-chat look (font + color label), local only --- */
+const chatLook = (() => { try { return JSON.parse(localStorage.getItem('viks-chat-look') || '{}'); } catch { return {}; } })();
+const saveLook = () => { try { localStorage.setItem('viks-chat-look', JSON.stringify(chatLook)); } catch {} };
+const CC_COLORS = ['#ec4899', '#f43f5e', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#0ea5e9', '#6366f1', '#a855f7', '#94a3b8'];
+function chatColorOf(c) { if (!c) return null; const l = chatLook[c.chat_id]; if (l && l.color) return l.color; if (c.folder && settings.folderColors && settings.folderColors[c.folder]) return settings.folderColors[c.folder]; return null; }
+const _applyChatTheme242 = applyChatTheme;
+applyChatTheme = function (chatId) {
+  _applyChatTheme242(chatId);
+  const st = main.style; st.removeProperty('--mfont'); st.removeProperty('--cc'); main.classList.remove('ccol');
+  if (!chatId) return;
+  const l = chatLook[chatId] || {};
+  if (l.font && FONTS[l.font]) st.setProperty('--mfont', loadFont(l.font).css + ',var(--font)');
+  const cc = chatColorOf(chats.find(x => x.chat_id === chatId));
+  if (cc) { st.setProperty('--cc', cc); main.classList.add('ccol'); }
+};
+const _renderChats242 = renderChats;
+renderChats = function () {
+  _renderChats242();
+  document.querySelectorAll('#chatList .row[data-cid]').forEach(r => { const cc = chatColorOf(chats.find(x => x.chat_id === r.dataset.cid)); if (cc) { r.classList.add('ccol'); r.style.setProperty('--cc', cc); } });
+};
+const _drawFolderChips242 = drawFolderChips;
+drawFolderChips = function () {
+  _drawFolderChips242();
+  const fcol = settings.folderColors || {};
+  document.querySelectorAll('#folderChips .fchip[data-f]').forEach(b => { const c = fcol[b.dataset.f]; if (c) { b.style.setProperty('--fc', `linear-gradient(135deg,${c},color-mix(in srgb,${c} 60%,#000))`); if (!b.classList.contains('card')) b.style.boxShadow = `inset 0 -2px 0 ${c}`; } });
+};
+function colorPicker(title, cur, onPick) {
+  sheet((s, close) => {
+    const box = el('div', { class: 'ccpick' });
+    box.append(el('button', { class: 'none' + (!cur ? ' on' : ''), onclick: () => { onPick(null); close(); } }, '✕'));
+    CC_COLORS.forEach(c => box.append(el('button', { class: cur === c ? 'on' : '', style: 'background:' + c, onclick: () => { hap(8); onPick(c); close(); } })));
+    s.append(el('h3', {}, title), el('div', { class: 'hint', style: 'margin:-6px 0 6px' }, 'Видно только тебе — подсветка в списке и шапке чата'), box);
+  });
+}
+function chatColorSheet(c) {
+  colorPicker('🏷 Цвет чата', (chatLook[c.chat_id] || {}).color, col => {
+    chatLook[c.chat_id] = { ...(chatLook[c.chat_id] || {}), color: col || undefined }; saveLook(); renderChats(); if (current?.chat_id === c.chat_id) applyChatTheme(c.chat_id);
+  });
+}
+function folderColorSheet(f) {
+  colorPicker('📁 Цвет папки «' + f + '»', (settings.folderColors || {})[f], col => {
+    settings.folderColors = { ...(settings.folderColors || {}) }; if (col) settings.folderColors[f] = col; else delete settings.folderColors[f]; saveSettings(); renderChats(); if (current) applyChatTheme(current.chat_id);
+  });
+}
+function chatFontSheet(chatId) {
+  sheet((s, close) => {
+    const cur = (chatLook[chatId] || {}).font || '';
+    const pick = el('div', { class: 'fontpick' });
+    const sample = el('div', { class: 'bub', style: 'display:inline-block;margin:8px 0 14px;max-width:100%' }, 'Привет! Как дела? 😊');
+    const draw = () => { pick.innerHTML = ''; [['', 'Как везде'], ...Object.entries(FONTS).map(([k, f]) => [k, f.name])].forEach(([k, n]) => { if (k) loadFont(k); pick.append(el('button', { class: ((chatLook[chatId] || {}).font || '') === k ? 'on' : '', style: k ? `font-family:${FONTS[k].css}` : '', onclick: () => { chatLook[chatId] = { ...(chatLook[chatId] || {}), font: k || undefined }; saveLook(); sample.style.fontFamily = k ? FONTS[k].css : ''; if (current?.chat_id === chatId) applyChatTheme(chatId); draw(); } }, n)); }); };
+    if (cur) sample.style.fontFamily = FONTS[cur]?.css || '';
+    draw();
+    s.append(el('h3', {}, '🔤 Шрифт в этом чате'), el('div', { class: 'hint', style: 'margin:-6px 0 6px' }, 'Только у тебя. В других чатах — как в настройках'), pick, el('div', { style: 'text-align:right' }, sample));
+  });
+}
+const _chatThemePicker242 = chatThemePicker;
+chatThemePicker = function (chatId) {
+  _chatThemePicker242(chatId);
+  setTimeout(() => {
+    const sh = [...document.querySelectorAll('.sheet')].pop(); if (!sh) return;
+    const c = chats.find(x => x.chat_id === chatId);
+    const g = el('div', { class: 'set-group' },
+      catRow('🔤', '#eab30833', 'Шрифт сообщений', 'Свой для этого чата', () => chatFontSheet(chatId)),
+      catRow('🏷', '#ec489933', 'Цвет чата', 'Подсветка в списке и шапке', () => c && chatColorSheet(c)));
+    const btn = sh.querySelector('.btn.ghost'); if (btn) btn.before(el('div', { class: 'set-title' }, 'Только у тебя'), g); else sh.append(g);
+  }, 0);
+};
+const _chatMenu242 = chatMenu;
+chatMenu = function (c) {
+  _chatMenu242(c);
+  setTimeout(() => { const m = [...document.querySelectorAll('.sheet .menu')].pop(); if (!m) return;
+    const close = () => layers.length && layers[layers.length - 1].close();
+    m.append(el('button', { onclick: () => { close(); setTimeout(() => chatColorSheet(c), 30); } }, '🏷 Цвет чата'));
+    if (c.folder) m.append(el('button', { onclick: () => { close(); setTimeout(() => folderColorSheet(c.folder), 30); } }, '🎨 Цвет папки «' + c.folder + '»'));
+  }, 0);
+};
+
+/* --- typing styles --- */
+const _drawTyping242 = drawTyping;
+drawTyping = function (t, c) {
+  _drawTyping242(t, c);
+  const st = settings.typeStyle || 'dots', bb = t.querySelector('.tbub .bb'); if (!bb || st === 'dots') return;
+  bb.innerHTML = ''; bb.classList.add('ts-' + st);
+  if (st === 'wave') for (let i = 0; i < 5; i++) bb.append(el('i'));
+  if (st === 'pen') bb.append(el('span', { class: 'pn' }, '✏️'), el('span', { class: 'ln' }));
+  if (st === 'cat') bb.append(el('span', { class: 'ct' }, '🐱'), el('span', { class: 'kb' }, '⌨️'));
+  if (st === 'heart') bb.append(el('span', { class: 'hh' }, '💗'), el('span', { class: 'hh' }, '💗'), el('span', { class: 'hh' }, '💗'));
+};
+function typingPreview(st) {
+  const bb = el('div', { class: 'bb ts-' + st });
+  if (st === 'dots') bb.append(el('i'), el('i'), el('i'));
+  if (st === 'wave') for (let i = 0; i < 5; i++) bb.append(el('i'));
+  if (st === 'pen') bb.append(el('span', { class: 'pn' }, '✏️'), el('span', { class: 'ln' }));
+  if (st === 'cat') bb.append(el('span', { class: 'ct' }, '🐱'), el('span', { class: 'kb' }, '⌨️'));
+  if (st === 'heart') bb.append(el('span', { class: 'hh' }, '💗'), el('span', { class: 'hh' }, '💗'), el('span', { class: 'hh' }, '💗'));
+  return el('div', { class: 'tbub', style: 'animation:none' }, bb);
+}
+
+/* --- sound themes --- */
+function themeTone(kind) {
+  const th = settings.sndTheme; if (!th || th === 'custom' || !settings.sound) return false;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); const ac = audioCtx; if (ac.state === 'suspended') ac.resume(); const t = ac.currentTime;
+    const tone = (f1, f2, st, dur, type = 'sine', vol = .16) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f1, t + st); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + st + dur * .7); g.gain.setValueAtTime(.0001, t + st); g.gain.exponentialRampToValueAtTime(vol, t + st + .01); g.gain.exponentialRampToValueAtTime(.0001, t + st + dur); o.connect(g); g.connect(ac.destination); o.start(t + st); o.stop(t + st + dur + .03); };
+    const S = {
+      iphone: { in: () => { tone(1318, 0, 0, .14, 'sine', .14); tone(1568, 0, .12, .14, 'sine', .13); tone(2093, 0, .24, .3, 'sine', .12); }, out: () => tone(700, 1400, 0, .16, 'sine', .14), click: () => tone(2400, 1800, 0, .03, 'sine', .05) },
+      bit8: { in: () => { tone(660, 0, 0, .08, 'square', .07); tone(990, 0, .08, .12, 'square', .07); }, out: () => { tone(440, 0, 0, .05, 'square', .06); tone(880, 0, .05, .08, 'square', .06); }, click: () => tone(1200, 0, 0, .025, 'square', .035) },
+      drops: { in: () => { tone(1500, 500, 0, .18, 'sine', .16); tone(1900, 700, .12, .16, 'sine', .1); }, out: () => tone(900, 300, 0, .14, 'sine', .16), click: () => tone(1700, 900, 0, .05, 'sine', .06) },
+      anime: { in: () => { [1568, 1976, 2349, 3136].forEach((f, i) => tone(f, 0, i * .06, .22, 'triangle', .07)); }, out: () => { tone(988, 1976, 0, .12, 'triangle', .1); tone(2637, 0, .1, .18, 'sine', .06); }, click: () => tone(3136, 0, 0, .05, 'triangle', .04) },
+    }[th];
+    if (!S) return false; (S[kind] || S.click)(); return true;
+  } catch { return false; }
+}
+const _playSound242 = playSound;
+playSound = function (kind) {
+  if (settings.sndTheme && settings.sndTheme !== 'custom' && kind && kind !== 'none') { const k = kind === settings.sndOut ? 'out' : 'in'; if (themeTone(k)) return; }
+  _playSound242(kind);
+};
+const _uiSound242 = uiSound;
+uiSound = function (kind) {
+  if (settings.sndTheme && settings.sndTheme !== 'custom' && settings.uiSounds !== false) { if (themeTone(kind === 'send' ? 'out' : 'in')) return; }
+  _uiSound242(kind);
+};
+document.addEventListener('click', e => { if (settings.sndTheme && settings.sndTheme !== 'custom' && settings.uiSounds !== false && e.target.closest && e.target.closest('.tabbar button,.fchip,.seg button,.dz-grid button')) themeTone('click'); }, true);
+
+/* --- 3D tilt --- */
+let tiltPend = 0;
+function setTilt(x, y) { if (tiltPend) return; tiltPend = requestAnimationFrame(() => { tiltPend = 0; const H = document.documentElement.style; H.setProperty('--tx', x.toFixed(3)); H.setProperty('--ty', y.toFixed(3)); }); }
+addEventListener('deviceorientation', e => { if (!settings.tilt3d || e.gamma == null) return; setTilt(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); }, { passive: true });
+addEventListener('pointermove', e => { if (!settings.tilt3d || e.pointerType === 'touch') return; setTilt((e.clientX / innerWidth - .5) * 2, (e.clientY / innerHeight - .5) * 2); }, { passive: true });
+async function askTilt(v) { if (v && window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') { try { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') toast('Без доступа к наклону эффект будет только от пальца/мышки'); } catch {} } return v; }
+
+/* --- photo as app background --- */
+async function photoBgPick() {
+  const f = await pickFile('image/*'); if (!f) return false;
+  try {
+    const b = await resizeImage(f, 900, .7); const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+    localStorage.setItem('viks-appbg-img', url);
+    settings.photoAccent = await new Promise(res => { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; const bins = new Array(12).fill(0); for (let i = 0; i < d.length; i += 4) { const r = d[i] / 255, g = d[i + 1] / 255, bb = d[i + 2] / 255, mx = Math.max(r, g, bb), mn = Math.min(r, g, bb), s = mx - mn; if (s < .18 || mx < .2) continue; let h = mx === r ? ((g - bb) / s) % 6 : mx === g ? (bb - r) / s + 2 : (r - g) / s + 4; h = (h * 60 + 360) % 360; bins[Math.floor(h / 30)] += s; } const bi = bins.indexOf(Math.max(...bins)); const cv = document.createElement('canvas').getContext('2d'); cv.fillStyle = `hsl(${Math.max(...bins) > 0 ? bi * 30 + 15 : 265} 78% 62%)`; res(cv.fillStyle); } catch { res(null); } }; im.onerror = () => res(null); im.src = url; });
+    settings.photoBg = true; saveSettings(); return true;
+  } catch { toast('Не влезло, выбери фото попроще'); return false; }
+}
+function photoBgSheet() {
+  sheet((s, close) => {
+    let img = null; try { img = localStorage.getItem('viks-appbg-img'); } catch {}
+    const pv = el('div', { class: 'pbg-pv', style: img ? `background-image:linear-gradient(#0006,#0006),url(${img});` : 'background:#ffffff10;display:grid;place-items:center;font-size:40px' }, img ? null : '🖼');
+    s.append(el('h3', {}, '🖼 Фото фоном приложения'), el('div', { class: 'hint', style: 'margin:-6px 0 6px' }, 'Viks размоет и затемнит фото, а цвета кнопок подстроит под него'), pv,
+      el('button', { class: 'btn', onclick: async () => { if (await photoBgPick()) { close(); toast('Фон стоит 🔥'); } } }, img ? 'Выбрать другое фото' : 'Выбрать фото'),
+      img ? el('button', { class: 'btn ghost', style: 'margin-top:8px', onclick: () => { settings.photoBg = !settings.photoBg; saveSettings(); close(); toast(settings.photoBg ? 'Фон включён' : 'Фон выключен'); } }, settings.photoBg ? 'Выключить' : 'Включить снова') : null);
+  });
+}
+
+/* --- "Look" studio: one place for all 2.42 options with previews --- */
+function dzGrid(key, opts, pv, after) {
+  const g = el('div', { class: 'dz-grid' });
+  const draw = () => { g.innerHTML = ''; Object.entries(opts).forEach(([k, n]) => g.append(el('button', { class: (settings[key] || Object.keys(opts)[0]) === k ? 'on' : '', onclick: async () => { let v = k; if (after) { const r = await after(k); if (r === false) return; } settings[key] = v; saveSettings(); hap(6); draw(); } }, el('div', { class: 'pv' }, pv(k)), n))); };
+  draw(); return g;
+}
+function lookStudio() {
+  sheet((s, close) => {
+    const bubPv = k => el('div', { style: 'display:flex;flex-direction:column;gap:4px;align-items:flex-end;width:58px' }, el('span', { style: `display:block;width:50px;height:20px;background:linear-gradient(135deg,var(--accent),var(--accent3));border-radius:${{ round: '10px', tail: '10px 10px 2px 10px', ios: '10px 10px 0 10px', cloud: '14px/11px', leaf: '10px 1px 10px 10px', square: '3px', pill: '20px' }[k]}` }), el('span', { style: `display:block;width:36px;height:20px;align-self:flex-start;background:#ffffff30;border-radius:${{ round: '10px', tail: '10px 10px 10px 2px', ios: '10px 10px 10px 0', cloud: '14px/11px', leaf: '1px 10px 10px 10px', square: '3px', pill: '20px' }[k]}` }));
+    const emPv = k => k === 'native' ? '😍' : (() => { const o = settings.emojiStyle; settings.emojiStyle = k; const i = emjImg('😍'); settings.emojiStyle = o; i.style.cssText = 'width:30px;height:30px'; return i; })();
+    const icPv = k => el('div', { class: 'ic', style: { line: 'width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#a855f733', fill: 'width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent3))', bubbly: 'width:34px;height:34px;border-radius:13px;display:grid;place-items:center;background:#f59e0b55;box-shadow:inset 0 -4px 0 #0003,0 3px 0 #0004;transform:rotate(-6deg)', neon: 'width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#0b0a14;border:1.5px solid var(--accent2);box-shadow:0 0 8px var(--accent2)' }[k] }, '⭐');
+    const dnPv = k => el('div', { style: 'display:flex;flex-direction:column;gap:' + { cozy: 5, normal: 3, compact: 1, irc: 1 }[k] + 'px;width:42px' }, [0, 1, 2].map(i => k === 'irc' ? el('span', { style: 'display:block;height:3px;border-radius:1px;background:' + (i % 2 ? '#34d399' : 'var(--accent2)') + ';width:' + (60 + i * 15) + '%' }) : el('span', { style: `display:block;height:${{ cozy: 10, normal: 8, compact: 6 }[k]}px;border-radius:5px;width:${i % 2 ? 70 : 55}%;align-self:${i % 2 ? 'flex-end' : 'flex-start'};background:${i % 2 ? 'var(--accent)' : '#ffffff30'}` })));
+    const snPv = k => ({ custom: '🎚', iphone: '📱', bit8: '👾', drops: '💧', anime: '🌸' }[k]);
+    s.append(el('h3', {}, '💅 Студия оформления'),
+      el('div', { class: 'set-title' }, '💬 Форма пузырей'), dzGrid('bubble', BUB_SHAPES, bubPv),
+      el('div', { class: 'set-title' }, '😀 Стиль эмодзи'), dzGrid('emojiStyle', EMOJI_STYLES, emPv, () => { if (current) setTimeout(() => renderMsgs(false), 0); }),
+      el('div', { class: 'set-title' }, '🔷 Форма аватарок'), dzGrid('avShape', AV_SHAPES, k => el('div', { class: 'av avx avp-' + k, style: 'width:40px;height:40px;font-size:18px;background:linear-gradient(135deg,var(--accent),var(--accent3))' }, '😊')),
+      el('div', { class: 'set-title' }, '🎛 Иконки'), dzGrid('icStyle', IC_STYLES, icPv),
+      el('div', { class: 'set-title' }, '📐 Плотность чата'), dzGrid('density', DENSITY, dnPv, () => { if (current) setTimeout(() => renderMsgs(false), 0); }),
+      el('div', { class: 'set-title' }, '✍️ «Печатает»'), dzGrid('typeStyle', TYPE_STYLES, typingPreview),
+      el('div', { class: 'set-title' }, '🔔 Звуки'), dzGrid('sndTheme', SND_THEMES, snPv, k => { setTimeout(() => themeTone('in'), 50); }),
+      el('div', { class: 'set-title' }, 'Ещё'),
+      el('div', { class: 'set-group' },
+        catRow('🖼', '#22c1c333', 'Фото фоном приложения', settings.photoBg ? 'включено' : 'размытое, цвета под фото', () => { close(); setTimeout(photoBgSheet, 30); }),
+        toggleRow('🌫', '#6366f133', '3D-глубина', 'Пузыри и карточки наклоняются вместе с телефоном', 'tilt3d', askTilt)));
+  });
+}
+(() => { const hm = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 3 52 3 30 3 14 15 4 29 4c9 0 16 5 21 12 5-7 12-12 21-12 14 0 26 10 26 26 0 22-17 40-47 62z'/%3E%3C/svg%3E")`; const fm = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2c9 0 14 9 17 14 6-2 16-4 21 3s1 16-2 21c5 3 13 9 12 18s-11 12-16 13c0 6-2 16-10 19s-16-3-20-7c-4 4-12 10-20 7s-10-13-10-19c-6-1-15-4-16-13s7-15 12-18c-3-5-7-14-2-21s15-5 21-3C36 11 41 2 50 2z'/%3E%3C/svg%3E")`; document.documentElement.style.setProperty('--hm', hm); document.documentElement.style.setProperty('--fm', fm); })();
+
+/* ================= 2.43 BACKLOG ================= */
+Object.entries({ nightTalk: true, anniv: true }).forEach(([k, v]) => { if (settings[k] === undefined) settings[k] = v; });
+
+/* ---------- 1. AR masks: more masks + calls ---------- */
+MASKS.push(['bunny', '🐰'], ['sparkle', '✨'], ['hearts', '💕'], ['dog', '🐶'], ['flowers', '🌸'], ['blush', '😊'], ['butterfly', '🦋'], ['halo', '😇']);
+const _drawMask243 = drawMask;
+drawMask = function (P, x, W, H) {
+  if (!['bunny', 'sparkle', 'hearts', 'dog', 'flowers', 'blush', 'butterfly', 'halo'].includes(P.mask)) return _drawMask243(P, x, W, H);
+  const L = P.face; if (!L || !L[263]) return;
+  const pt = i => [L[i].x * W, L[i].y * H];
+  const le = pt(33), re = pt(263), nose = pt(1), top = pt(10), chin = pt(152), lc = pt(50), rc = pt(280);
+  const ang = Math.atan2(re[1] - le[1], re[0] - le[0]), ew = Math.hypot(re[0] - le[0], re[1] - le[1]), fh = Math.hypot(chin[0] - top[0], chin[1] - top[1]);
+  const ux = Math.sin(ang), uy = -Math.cos(ang), cs = Math.cos(ang), sn = Math.sin(ang), t = performance.now() / 1000;
+  const emo = (e, px, py, size, a = ang) => { x.save(); x.translate(px, py); x.rotate(a); x.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 0, 0); x.restore(); };
+  const along = (p, side, k) => [p[0] + cs * side * k, p[1] + sn * side * k];
+  x.save();
+  switch (P.mask) {
+    case 'bunny': {
+      for (const side of [-1, 1]) { const b = along([top[0] + ux * fh * .02, top[1] + uy * fh * .02], side, ew * .45); x.save(); x.translate(b[0], b[1]); x.rotate(ang + side * (.18 + Math.sin(t * 3 + side) * .05));
+        const h = ew * 1.25, w = ew * .3; x.fillStyle = '#fff'; x.beginPath(); x.ellipse(0, -h / 2, w, h / 2, 0, 0, 7); x.fill(); x.fillStyle = '#ffb3cf'; x.beginPath(); x.ellipse(0, -h / 2, w * .5, h * .38, 0, 0, 7); x.fill(); x.restore(); }
+      x.fillStyle = '#ff8fb8'; x.beginPath(); x.ellipse(nose[0], nose[1], ew * .1, ew * .07, ang, 0, 7); x.fill();
+      break;
+    }
+    case 'dog': {
+      for (const side of [-1, 1]) { const b = along([top[0] + ux * fh * .0, top[1] + uy * fh * .0], side, ew * .85); x.save(); x.translate(b[0], b[1]); x.rotate(ang + side * (.5 + Math.sin(t * 4) * .06));
+        x.fillStyle = '#8b5a2b'; x.beginPath(); x.ellipse(0, ew * .35, ew * .28, ew * .55, 0, 0, 7); x.fill(); x.restore(); }
+      x.fillStyle = '#2b1a10'; x.beginPath(); x.ellipse(nose[0], nose[1] - ew * .02, ew * .2, ew * .14, ang, 0, 7); x.fill();
+      x.fillStyle = '#ffffff66'; x.beginPath(); x.ellipse(nose[0] - ew * .06, nose[1] - ew * .07, ew * .05, ew * .03, ang, 0, 7); x.fill();
+      { const lp = pt(14); const open = Math.hypot(...[0, 1].map(i => pt(14)[i] - pt(13)[i])); if (open > ew * .15) { x.fillStyle = '#ff6b8a'; x.beginPath(); x.ellipse(lp[0], lp[1] + ew * .25, ew * .17, ew * .3, ang, 0, 7); x.fill(); } }
+      break;
+    }
+    case 'sparkle': {
+      for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + t * .6, r = fh * (.62 + .08 * Math.sin(t * 2 + i)); const px = nose[0] + Math.cos(a) * r * .8, py = nose[1] + Math.sin(a) * r; const s = ew * (.12 + .1 * (.5 + .5 * Math.sin(t * 5 + i * 1.7)));
+        x.globalAlpha = .55 + .45 * Math.sin(t * 4 + i); emo(i % 3 ? '✨' : '⭐', px, py, s * 2.2, 0); }
+      x.globalAlpha = 1;
+      for (const p of [lc, rc]) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], ew * .3); g.addColorStop(0, '#ffffffaa'); g.addColorStop(1, '#ffffff00'); x.fillStyle = g; x.beginPath(); x.arc(p[0], p[1], ew * .3, 0, 7); x.fill(); }
+      break;
+    }
+    case 'hearts': {
+      for (let i = 0; i < 6; i++) { const ph = (t * .5 + i / 6) % 1, a = ang - Math.PI / 2 + (i - 2.5) * .35; const r = fh * (.55 + ph * .5); x.globalAlpha = 1 - ph; emo(['💕', '💖', '💗'][i % 3], top[0] + Math.cos(a) * r * .9, top[1] + Math.sin(a) * r * .6 + fh * .2, ew * .45, 0); }
+      x.globalAlpha = 1; for (const p of [lc, rc]) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], ew * .35); g.addColorStop(0, '#ff6fa877'); g.addColorStop(1, '#ff6fa800'); x.fillStyle = g; x.beginPath(); x.arc(p[0], p[1], ew * .35, 0, 7); x.fill(); }
+      break;
+    }
+    case 'blush': {
+      for (const p of [lc, rc]) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], ew * .38); g.addColorStop(0, '#ff7aa8aa'); g.addColorStop(1, '#ff7aa800'); x.fillStyle = g; x.beginPath(); x.arc(p[0], p[1], ew * .38, 0, 7); x.fill();
+        x.strokeStyle = '#ff5a92aa'; x.lineWidth = Math.max(1.5, ew * .025); for (let k = -1; k <= 1; k++) { x.beginPath(); x.moveTo(p[0] + k * ew * .1 - ew * .03, p[1] - ew * .05); x.lineTo(p[0] + k * ew * .1 + ew * .03, p[1] + ew * .05); x.stroke(); } }
+      emo('✨', top[0] + cs * ew * .9, top[1] + sn * ew * .9 + fh * .15, ew * .4, 0);
+      break;
+    }
+    case 'flowers': { const n = 7; for (let i = 0; i < n; i++) { const k = (i / (n - 1) - .5) * 2, b = along([top[0] + ux * fh * .08, top[1] + uy * fh * .08], 1, k * ew * 1.15); emo(['🌸', '🌼', '🌷', '🌺'][i % 4], b[0] + ux * Math.abs(k) * -ew * .25, b[1] + uy * Math.abs(k) * -ew * .25, ew * (.55 - Math.abs(k) * .12)); } break; }
+    case 'butterfly': { const r = fh * .7, a = t * 1.2; emo('🦋', nose[0] + Math.cos(a) * r, top[1] + Math.sin(a * 2) * fh * .2, ew * .6 * (1 + .15 * Math.sin(t * 12)), Math.sin(a) * .4); emo('🦋', nose[0] - Math.cos(a * .8) * r * .8, top[1] + fh * .1 + Math.cos(a * 1.6) * fh * .15, ew * .45, -Math.sin(a) * .4); break; }
+    case 'halo': { const c = [top[0] + ux * fh * .28, top[1] + uy * fh * .28]; x.translate(c[0], c[1]); x.rotate(ang); x.shadowColor = '#ffe066'; x.shadowBlur = ew * .4; x.strokeStyle = '#ffe680'; x.lineWidth = ew * .09; x.beginPath(); x.ellipse(0, 0, ew * .75, ew * .2, 0, 0, 7); x.stroke(); break; }
+  }
+  x.restore();
+};
+function liveMaskPipe(track) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.autoplay = true; v.srcObject = new MediaStream([track]); v.play().catch(() => {});
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 640; c.height = 480;
+  const P = { mask: 'none', alive: true, video: v, canvas: c };
+  const draw = () => { if (!P.alive) return; const vw = v.videoWidth, vh = v.videoHeight;
+    if (vw && vh && v.readyState >= 2) { if (c.width !== vw || c.height !== vh) { c.width = vw; c.height = vh; } x.drawImage(v, 0, 0, vw, vh); if (P.mask !== 'none') maskStep(P, v, x, 0, 0, vw, vh, vw, vh); }
+    P.raf = requestAnimationFrame(draw); };
+  draw(); P.track = c.captureStream(24).getVideoTracks()[0];
+  P.setSource = tr => { v.srcObject = new MediaStream([tr]); v.play().catch(() => {}); };
+  P.stop = () => { P.alive = false; cancelAnimationFrame(P.raf); try { P.track.stop(); } catch {} };
+  return P;
+}
+async function callMasks(ctx, preview) {
+  if (!ctx || !ctx.local) return;
+  const raw = ctx.local.getVideoTracks()[0]; if (!raw) { toast('Сначала включи камеру'); return; }
+  if (!ctx.maskP) {
+    ctx.maskP = liveMaskPipe(ctx.maskRaw || raw); ctx.maskRaw = ctx.maskRaw || raw;
+    const pcs = ctx.pc ? [ctx.pc] : [...(ctx.peers?.values() || [])].map(q => q.pc);
+    for (const pc of pcs) { const snd = pc && pc.getSenders().find(q => q.track && q.track.kind === 'video'); if (snd) try { await snd.replaceTrack(ctx.maskP.track); } catch {} }
+    ctx.maskSend = true;
+    if (preview) preview.srcObject = new MediaStream([ctx.maskP.track]);
+  }
+  const host = ctx.view?.ui || ctx.ui || document.body;
+  let bar = host.querySelector('.call-masks'); if (bar) { bar.remove(); return; }
+  bar = el('div', { class: 'call-masks' }, maskBar(ctx.maskP)); host.append(bar);
+}
+const _flipCam243 = flipCam;
+flipCam = async function (ctx, preview) {
+  await _flipCam243(ctx, preview);
+  if (ctx && ctx.maskP) { const nt = ctx.local.getVideoTracks()[0]; if (nt) { ctx.maskRaw = nt; ctx.maskP.setSource(nt); const pcs = ctx.pc ? [ctx.pc] : [...(ctx.peers?.values() || [])].map(q => q.pc); for (const pc of pcs) { const snd = pc && pc.getSenders().find(q => q.track && q.track.kind === 'video'); if (snd) try { await snd.replaceTrack(ctx.maskP.track); } catch {} } if (preview) preview.srcObject = new MediaStream([ctx.maskP.track]); } }
+};
+function stopCallMasks(ctx) { if (ctx && ctx.maskP) { ctx.maskP.stop(); ctx.maskP = null; } }
+
+/* ---------- 2. Viks camera ---------- */
+const CAM_FRAMES = [['none', 'Без'], ['polaroid', 'Полароид'], ['film', 'Плёнка'], ['hearts', 'Сердечки'], ['glow', 'Сияние'], ['kawaii', 'Кавай'], ['date', 'Дата']];
+function drawFrame(x, W, H, k) {
+  const em = (e, px, py, s, a = 0) => { x.save(); x.translate(px, py); x.rotate(a); x.font = `${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 0, 0); x.restore(); };
+  const m = Math.min(W, H);
+  if (k === 'polaroid') { const b = m * .05; x.fillStyle = '#fbfaf5'; x.fillRect(0, 0, W, b); x.fillRect(0, 0, b, H); x.fillRect(W - b, 0, b, H); x.fillRect(0, H - b * 4, W, b * 4); x.fillStyle = '#333'; x.font = `${b * 1.5}px Caveat, 'Marck Script', cursive`; x.textAlign = 'center'; x.fillText(new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + ' · Viks 💜', W / 2, H - b * 1.6); }
+  if (k === 'film') { const b = m * .07; x.fillStyle = '#0b0b0b'; x.fillRect(0, 0, b, H); x.fillRect(W - b, 0, b, H); x.fillStyle = '#e8e2d0'; for (let y = b * .3; y < H; y += b * .9) { x.fillRect(b * .3, y, b * .4, b * .5); x.fillRect(W - b * .7, y, b * .4, b * .5); } x.fillStyle = '#f5a623'; x.font = `bold ${b * .38}px monospace`; x.save(); x.translate(b * .5, H * .5); x.rotate(-Math.PI / 2); x.textAlign = 'center'; x.fillText('VIKS 400  ▸ 24', 0, 0); x.restore(); }
+  if (k === 'hearts') { const s = m * .11; [[.08, .08, -.3], [.92, .08, .3], [.08, .92, .3], [.92, .92, -.3], [.5, .05, 0], [.5, .95, 0]].forEach(([a, b, r], i) => em(['💖', '💗', '💕'][i % 3], W * a, H * b, s, r)); x.strokeStyle = '#ff7ab6'; x.lineWidth = m * .012; x.setLineDash([m * .03, m * .02]); x.strokeRect(m * .03, m * .03, W - m * .06, H - m * .06); x.setLineDash([]); }
+  if (k === 'glow') { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#a855f7'); g.addColorStop(.5, '#ec4899'); g.addColorStop(1, '#22d3ee'); x.strokeStyle = g; x.lineWidth = m * .035; x.shadowColor = '#ec4899'; x.shadowBlur = m * .05; x.strokeRect(m * .03, m * .03, W - m * .06, H - m * .06); x.shadowBlur = 0; }
+  if (k === 'kawaii') { const s = m * .07; for (let i = 0; i < 16; i++) { const p = i / 16, side = i % 4; const px = side === 0 ? W * p * 4 % W : side === 1 ? W - s * .6 : side === 2 ? W * (1 - p * 4 % 1) : s * .6, py = side === 0 ? s * .6 : side === 1 ? H * (p * 4 % 1) : side === 2 ? H - s * .6 : H * (p * 4 % 1); em(['⭐', '🌸', '🎀', '✨'][i % 4], px, py, s, (i % 3 - 1) * .3); } }
+  if (k === 'date') { x.fillStyle = '#ff8a2a'; x.shadowColor = '#ff5a00'; x.shadowBlur = m * .02; x.font = `bold ${m * .05}px 'JetBrains Mono',monospace`; x.textAlign = 'right'; const d = new Date(); x.fillText(`'${String(d.getFullYear()).slice(2)} ${d.getMonth() + 1} ${d.getDate()}`, W - m * .05, H - m * .05); x.shadowBlur = 0; }
+}
+async function viksCamera(onDone, opt = {}) {
+  let P; const ov = el('div', { class: 'vcam' });
+  const stage = el('div', { class: 'vc-stage' }), hint = el('div', { class: 'vc-hint' }, '');
+  let frame = settings.camFrame || 'none', dual = false, L, busy = false;
+  const frameCv = el('canvas', { class: 'vc-frame' });
+  const redrawFrame = () => { if (!P) return; frameCv.width = P.canvas.width; frameCv.height = P.canvas.height; const fx = frameCv.getContext('2d'); fx.clearRect(0, 0, frameCv.width, frameCv.height); drawFrame(fx, frameCv.width, frameCv.height, frame); };
+  const frBar = el('div', { class: 'fxbar' });
+  const drawFr = () => { frBar.innerHTML = ''; CAM_FRAMES.forEach(([k, n]) => frBar.append(el('button', { class: frame === k ? 'on' : '', onclick: e => { e.stopPropagation(); frame = k; settings.camFrame = k; saveSettings(); drawFr(); redrawFrame(); } }, n))); };
+  drawFr();
+  const tabs = el('div', { class: 'vc-tabs' }); const tools = el('div', { class: 'vc-tools' });
+  let mode = 'fx'; const drawTools = () => { tools.innerHTML = ''; if (!P) return; tools.append(mode === 'fx' ? fxBar(P) : mode === 'mask' ? maskBar(P) : frBar); tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mode)); };
+  [['fx', '🎨 Фильтры'], ['mask', '🎭 Маски'], ['frame', '🖼 Рамки']].forEach(([k, n]) => tabs.append(el('button', { 'data-m': k, onclick: () => { mode = k; drawTools(); } }, n)));
+  const dualBtn = el('button', { class: 'vc-dual', onclick: () => { dual = !dual; dualBtn.classList.toggle('on', dual); toast(dual ? '📸 Двойное фото: сначала основная камера, потом селфи' : 'Обычное фото'); } }, '⧉');
+  const flipBtn = el('button', { class: 'vc-flip', onclick: async () => { if (!P || busy) return; busy = true; try { await P.setFacing(P.facing === 'user' ? 'environment' : 'user'); } catch { toast('Вторая камера недоступна'); } busy = false; } }, '🔄');
+  const shot = el('button', { class: 'vc-shot', onclick: () => take() });
+  const close = () => L && L.close();
+  ov.append(el('div', { class: 'vc-top' }, el('button', { class: 'vc-x', onclick: close }, '✕'), el('b', {}, '📸 Камера Viks'), dualBtn), stage, hint, tabs, tools, el('div', { class: 'vc-bot' }, el('div', { style: 'width:52px' }), shot, flipBtn));
+  document.body.append(ov);
+  L = pushLayer(() => { if (P) P.stop(); ov.remove(); });
+  try { P = await camPipe({ square: false, maxSide: 1280, facing: opt.facing || 'environment', audio: false }); }
+  catch { toast('Разреши доступ к камере'); close(); return; }
+  if (!ov.isConnected) { P.stop(); return; }
+  stage.append(P.canvas, frameCv); P.canvas.classList.add('vc-cv');
+  P.onFacing = f => { P.canvas.classList.toggle('mirror', f === 'user'); };
+  P.canvas.classList.toggle('mirror', P.facing === 'user');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const waitSize = async () => { for (let i = 0; i < 40 && !(P.video.videoWidth && P.canvas.width > 4); i++) await wait(50); };
+  await waitSize(); redrawFrame(); drawTools();
+  new ResizeObserver(() => redrawFrame()).observe(P.canvas);
+  const grab = mirror => { const c = document.createElement('canvas'); c.width = P.canvas.width; c.height = P.canvas.height; const x = c.getContext('2d'); if (mirror) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(P.canvas, 0, 0); return c; };
+  const flash = () => { const f = el('div', { class: 'vc-flash' }); ov.append(f); setTimeout(() => f.remove(), 400); hap(15); };
+  async function take() {
+    if (busy) return; busy = true;
+    try {
+      let main = grab(P.facing === 'user'); flash();
+      if (dual) {
+        hint.textContent = '🤳 Теперь улыбнись!'; const was = P.facing;
+        try { await P.setFacing(was === 'user' ? 'environment' : 'user'); } catch {}
+        await wait(1100); const sec = grab(P.facing === 'user'); flash(); hint.textContent = '';
+        const x = main.getContext('2d'), w = main.width * .32, h = w * sec.height / sec.width, m = main.width * .04;
+        x.save(); x.shadowColor = '#000a'; x.shadowBlur = 20; x.beginPath(); x.roundRect(m, m, w, h, w * .12); x.fillStyle = '#000'; x.fill(); x.restore();
+        x.save(); x.beginPath(); x.roundRect(m, m, w, h, w * .12); x.clip(); x.drawImage(sec, m, m, w, h); x.restore();
+        x.strokeStyle = '#fff'; x.lineWidth = main.width * .008; x.beginPath(); x.roundRect(m, m, w, h, w * .12); x.stroke();
+        try { await P.setFacing(was); } catch {}
+      }
+      drawFrame(main.getContext('2d'), main.width, main.height, frame);
+      busy = false; camEdit(main);
+    } catch (e) { busy = false; toast('Не вышло снять'); }
+  }
+  function camEdit(cv) {
+    const ed = el('div', { class: 'vc-edit' });
+    const wrap = el('div', { class: 'vc-ewrap' }); const img = el('img', { src: cv.toDataURL('image/jpeg', .92), alt: '' }); wrap.append(img);
+    const stickers = [];
+    const addSt = e => { const s = el('div', { class: 'vc-st', style: `left:${25 + Math.random() * 45}%;top:${25 + Math.random() * 40}%` }, e); s.dataset.sc = 1; s.dataset.r = 0; wrap.append(s); stickers.push(s);
+      let sx, sy, ox, oy, d0 = 0, sc0 = 1;
+      s.addEventListener('pointerdown', ev => { ev.preventDefault(); s.setPointerCapture(ev.pointerId); sx = ev.clientX; sy = ev.clientY; ox = s.offsetLeft; oy = s.offsetTop; });
+      s.addEventListener('pointermove', ev => { if (sx == null) return; s.style.left = ox + ev.clientX - sx + 'px'; s.style.top = oy + ev.clientY - sy + 'px'; });
+      s.addEventListener('pointerup', () => { sx = null; });
+      s.addEventListener('wheel', ev => { ev.preventDefault(); const k = Math.max(.4, Math.min(4, +s.dataset.sc * (ev.deltaY < 0 ? 1.1 : .9))); s.dataset.sc = k; s.style.transform = `scale(${k}) rotate(${s.dataset.r}deg)`; }, { passive: false });
+      s.addEventListener('touchstart', ev => { if (ev.touches.length === 2) { d0 = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY); sc0 = +s.dataset.sc; } }, { passive: true });
+      s.addEventListener('touchmove', ev => { if (ev.touches.length === 2 && d0) { const d = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY); const k = Math.max(.4, Math.min(4, sc0 * d / d0)); s.dataset.sc = k; s.style.transform = `scale(${k}) rotate(${s.dataset.r}deg)`; } }, { passive: true });
+      s.addEventListener('dblclick', () => { s.remove(); stickers.splice(stickers.indexOf(s), 1); });
+      hap(8);
+    };
+    const stBar = el('div', { class: 'vc-stbar' }, ['💖', '✨', '🔥', '😂', '🥺', '😎', '🎀', '🌸', '⭐', '👑', '🦋', '💋', '🐱', '🍓', '☁️', '🌈', '💯', '🎉'].map(e => el('button', { onclick: () => addSt(e) }, e)));
+    const txtBtn = el('button', { class: 'vc-tb', onclick: async () => { const t = await vDialog({ input: true, title: 'Надпись', text: 'Появится на фото', value: '', ok: 'Добавить' }); if (t && String(t).trim()) addSt(String(t).trim().slice(0, 40)); } }, 'Aa');
+    const render = () => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const x = c.getContext('2d'); x.drawImage(cv, 0, 0); const r = img.getBoundingClientRect(), k = c.width / r.width;
+      stickers.forEach(s => { if (!s.isConnected) return; const sr = s.getBoundingClientRect(), cx = (sr.left + sr.width / 2 - r.left) * k, cy = (sr.top + sr.height / 2 - r.top) * k, isTxt = !/^\p{Extended_Pictographic}/u.test(s.textContent); const fs = (isTxt ? 26 : 44) * (+s.dataset.sc) * k;
+        x.save(); x.translate(cx, cy); x.font = `${isTxt ? '800 ' : ''}${fs}px Manrope,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (isTxt) { x.lineWidth = fs * .16; x.strokeStyle = '#000a'; x.strokeText(s.textContent, 0, 0); x.fillStyle = '#fff'; } x.fillText(s.textContent, 0, 0); x.restore(); });
+      return new Promise(res => c.toBlob(b => res(new File([b], 'viks-cam.jpg', { type: 'image/jpeg' })), 'image/jpeg', .9)); };
+    const done = async where => { const f = await render(); close(); setTimeout(() => onDone(f, where), 60); };
+    const save = async () => { const f = await render(); const a = el('a', { href: URL.createObjectURL(f), download: 'viks-' + Date.now() + '.jpg' }); document.body.append(a); a.click(); a.remove(); toast('Сохранил 📥'); };
+    ed.append(el('div', { class: 'vc-top' }, el('button', { class: 'vc-x', onclick: () => ed.remove() }, '↺'), el('b', {}, 'Укрась фото'), el('button', { class: 'vc-x', onclick: save }, '📥')), wrap, el('div', { class: 'vc-hint2' }, 'Тапни стикер ниже · тащи пальцем · щипок — размер · двойной тап — убрать'), el('div', { style: 'display:flex;gap:8px;align-items:center' }, txtBtn, stBar),
+      el('div', { class: 'vc-send' }, opt.noChat ? null : el('button', { class: 'btn', onclick: () => done('chat') }, opt.chatLabel || 'Отправить ➤'), opt.noStory ? null : el('button', { class: 'btn ghost', onclick: () => done('story') }, '➕ В историю')));
+    ov.append(ed);
+  }
+}
+function camSend(f, where) { if (where === 'story') addStory(f); else if (current) sendFiles([f], true, { cap: null }); }
+
+/* ---------- 3. time capsules ---------- */
+function capsuleCreator() {
+  if (!current) return; const chatId = current.chat_id;
+  sheet((s, close) => {
+    const ta = el('textarea', { placeholder: 'Что скажешь себе и другу через время? ✍️', maxlength: 2000, rows: 5, class: 'vta', style: 'width:100%;resize:none' });
+    let photo = null; const ph = el('button', { class: 'btn ghost', style: 'margin:8px 0', onclick: async () => { const f = await pickFile('image/*'); if (!f) return; photo = f; ph.textContent = '📷 Фото прикреплено ✓'; } }, '📷 Прикрепить фото');
+    const P = [['Неделя', 7], ['Месяц', 30], ['3 месяца', 91], ['Полгода', 182], ['Год', 365]]; let days = 30, custom = null;
+    const seg = el('div', { class: 'cap-seg' }); const dt = el('input', { type: 'date', class: 'cap-date', min: new Date(Date.now() + 864e5).toISOString().slice(0, 10), max: new Date(Date.now() + 5 * 365 * 864e5).toISOString().slice(0, 10), onchange: () => { custom = dt.value; draw(); } });
+    const draw = () => { seg.innerHTML = ''; P.forEach(([n, d]) => seg.append(el('button', { class: !custom && days === d ? 'on' : '', onclick: () => { days = d; custom = null; dt.value = ''; draw(); } }, n))); seg.append(dt); dt.classList.toggle('on', !!custom); };
+    draw();
+    const go = el('button', { class: 'btn', onclick: async () => {
+      const t = ta.value.trim(); if (!t && !photo) { toast('Напиши что-нибудь или прикрепи фото'); return; }
+      const at = custom ? new Date(custom + 'T09:00:00') : new Date(Date.now() + days * 864e5);
+      go.disabled = true; go.textContent = 'Запечатываю…';
+      try {
+        const img = photo ? await upload('media', await resizeImage(photo, 1600, .84)) : null;
+        const { data: id, error } = await sb.rpc('capsule_create', { c: chatId, t: t || null, img, at: at.toISOString() }); if (error) throw error;
+        await sb.from('messages').insert({ chat_id: chatId, sender_id: me.id, body: '🕰cap:' + id + '|' + at.toISOString() });
+        close(); playEffect && playEffect('stars'); toast('🕰 Капсула запечатана до ' + at.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
+      } catch (e) { go.disabled = false; go.textContent = '🔒 Запечатать'; toast('Не вышло: ' + errText(e)); }
+    } }, '🔒 Запечатать');
+    s.append(el('h3', {}, '🕰 Капсула времени'), el('div', { class: 'hint', style: 'margin:-6px 0 10px' }, 'Сообщение откроется только в выбранный день. До этого — никто не прочитает'), ta, ph, el('div', { class: 'set-title' }, 'Открыть через'), seg, go);
+  });
+}
+const capCache = new Map();
+function capCard(m) {
+  const [id, iso] = m.body.slice(6).split('|'), at = new Date(iso), mine = m.sender_id === me.id;
+  const card = el('div', { class: 'cap-card' });
+  const draw = () => {
+    const left = at - Date.now(), open = left <= 0, d = Math.ceil(left / 864e5);
+    card.innerHTML = ''; card.classList.toggle('open', open);
+    card.append(...[el('div', { class: 'cap-ic' }, open ? '🔓' : '🕰'), el('b', {}, open ? 'Капсула открылась!' : 'Капсула времени'),
+      el('small', {}, open ? 'Запечатана ' + new Date(m.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Откроется ' + at.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })),
+      open ? el('button', { class: 'cap-btn', onclick: e => { e.stopPropagation(); capOpen(id, m); } }, '✨ Открыть') : el('div', { class: 'cap-cd' }, d > 1 ? 'через ' + d + ' ' + plural(d, 'день', 'дня', 'дней') : left > 36e5 ? 'через ' + Math.ceil(left / 36e5) + ' ч.' : 'меньше часа!'),
+      !open && mine ? el('button', { class: 'cap-peek', onclick: e => { e.stopPropagation(); capOpen(id, m, true); } }, '👀 что я положил') : null].filter(Boolean));
+  };
+  draw(); return card;
+}
+async function capOpen(id, m, peek) {
+  let d = capCache.get(id);
+  if (!d) { const { data, error } = await sb.rpc('capsule_get', { i: id }); if (error || !data) { toast(error && /рано|early/i.test(error.message) ? 'Ещё рано 🤫' : 'Не открылась'); return; } d = data; capCache.set(id, d); }
+  if (!peek && playEffect) playEffect('confetti');
+  const who = profiles.get(m.sender_id);
+  sheet(s => s.append(el('div', { class: 'cap-open' }, el('div', { class: 'cap-ic big' }, '🔓'), el('h3', {}, peek ? 'Твоя капсула' : 'Привет из прошлого!'),
+    el('small', {}, (m.sender_id === me.id ? 'Ты' : who?.display_name || '…') + ' · ' + new Date(m.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })),
+    d.image_url ? el('img', { src: d.image_url, class: 'cap-img', alt: '', onclick: () => viewImage(d.image_url) }) : null,
+    d.body ? el('div', { class: 'cap-txt' }, linkify(d.body)) : null)));
+}
+
+/* ---------- 4. daily challenge ---------- */
+const CHALLENGES = [['📸', 'Сфоткай вид из своего окна прямо сейчас'], ['☕', 'Покажи, что ты сегодня пьёшь'], ['🎵', 'Песня, которая крутится в голове весь день'], ['😂', 'Самая смешная фотка в твоей галерее'], ['🌅', 'Поймай небо — закат, рассвет или облака'], ['👟', 'Покажи свою обувь сегодня'], ['🍜', 'Что у тебя на обед?'], ['🐾', 'Фото любого животного, которое встретил'], ['💬', 'Одно слово, которое описывает твой день'], ['🎨', 'Найди что-то фиолетовое вокруг тебя'], ['📚', 'Что ты сейчас читаешь или смотришь?'], ['🤳', 'Селфи с самой странной гримасой'], ['🌙', 'Чего ты ждёшь от завтра?'], ['🍰', 'Твой идеальный десерт'], ['🗺', 'Место, где ты мечтаешь побывать'], ['🎁', 'Лучший подарок, который тебе дарили'], ['😴', 'Во сколько ты сегодня проснулся?'], ['🌿', 'Найди и сфоткай любое растение'], ['💡', 'Лайфхак, который реально работает'], ['🧸', 'Покажи вещь из детства'], ['🎮', 'Во что ты сейчас играешь?'], ['🏙', 'Самое красивое место в твоём городе'], ['🫶', 'Напиши комплимент случайному человеку'], ['📱', 'Скрин своего домашнего экрана'], ['🍕', 'Ананасы на пицце — да или нет?'], ['⭐', 'Чем ты сегодня гордишься?'], ['🎬', 'Фильм, который пересматриваешь'], ['🌈', 'Найди радугу цветов на одном фото'], ['🚶', 'Сфоткай свою дорогу сегодня'], ['🔮', 'Что бы ты спросил у себя через 10 лет?'], ['🧃', 'Твой любимый перекус'], ['💤', 'Опиши свой последний сон в 3 словах'], ['🎶', 'Песня для хорошего настроения'], ['👀', 'Что ты видишь прямо сейчас?'], ['🧡', 'За что ты сегодня благодарен?']];
+const kstDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const todayCh = () => { const d = kstDay(), n = Math.floor(Date.parse(d) / 864e5); return CHALLENGES[n % CHALLENGES.length]; };
+let chMine = null, chMineDay = null;
+async function chLoadMine() { if (chMineDay === kstDay() && chMine !== undefined) return chMine; const { data } = await sb.from('challenge_answers').select('*').eq('day', kstDay()).eq('user_id', me.id).maybeSingle(); chMine = data || null; chMineDay = kstDay(); return chMine; }
+function chCard() {
+  const [e, t] = todayCh();
+  const c = el('div', { class: 'hc ch', onclick: () => challengeSheet() }, el('div', { class: 'glow', style: 'background:#f43f5e' }), el('div', { class: 'hh' }, '🎯 Челлендж дня', el('small', {}, '+20 🪙')),
+    el('div', { class: 'hb' }, el('div', { class: 'big', style: 'font-size:30px' }, e), el('div', { class: 'sub', style: 'font-weight:700;opacity:.95' }, t), el('div', { class: 'chst sub' }, '')));
+  chLoadMine().then(r => { const st = c.querySelector('.chst'); if (st) st.textContent = r ? '✅ выполнено' : 'ещё не выполнил'; }).catch(() => {});
+  return c;
+}
+async function challengeSheet() {
+  const [e, t] = todayCh(); const day = kstDay();
+  sheet(async (s, close) => {
+    const feed = el('div', { class: 'ch-feed' }, el('div', { class: 'hint' }, 'Загружаю ответы…'));
+    const mineBox = el('div', {});
+    const drawMine = async () => {
+      mineBox.innerHTML = ''; const r = await chLoadMine();
+      if (r) { mineBox.append(el('div', { class: 'ch-done' }, '✅ Ты выполнил челлендж! Завтра будет новый')); return; }
+      const ta = el('textarea', { placeholder: 'Твой ответ…', maxlength: 500, rows: 2, class: 'vta', style: 'width:100%;resize:none' });
+      let photo = null; const ph = el('button', { class: 'btn ghost', style: 'flex:1', onclick: async () => { const f = await pickFile('image/*'); if (f) { photo = f; ph.textContent = '📷 ✓'; } } }, '📷 Фото');
+      const cam = el('button', { class: 'btn ghost', style: 'flex:1', onclick: () => viksCamera(f => { photo = f; ph.textContent = '📷 ✓'; }, { noStory: true, chatLabel: 'Готово ✓', facing: 'user' }) }, '📸 Снять');
+      const go = el('button', { class: 'btn', onclick: async () => {
+        if (!ta.value.trim() && !photo) { toast('Напиши ответ или прикрепи фото'); return; }
+        go.disabled = true; go.textContent = 'Отправляю…';
+        try { const img = photo ? await upload('media', await resizeImage(photo, 1440, .84)) : null; const { data, error } = await sb.rpc('challenge_answer', { t: ta.value.trim() || null, img }); if (error) throw error;
+          chMine = { body: ta.value, image_url: img }; playEffect && playEffect('confetti'); toast(`🎯 Готово! +${data?.vix || 20} виксов` + (data?.streak > 1 ? ` · 🔥 ${data.streak} дн. подряд` : '')); drawMine(); loadFeed(); renderChats(); }
+        catch (er) { go.disabled = false; go.textContent = 'Отправить'; toast(/already|уже/i.test(er.message || '') ? 'Ты уже выполнил сегодня' : 'Не вышло: ' + errText(er)); }
+      } }, 'Отправить');
+      mineBox.append(ta, el('div', { style: 'display:flex;gap:8px;margin:8px 0' }, ph, cam), go);
+    };
+    const loadFeed = async () => {
+      const { data } = await sb.from('challenge_answers').select('*').eq('day', day).order('created_at', { ascending: false }).limit(60);
+      const L = data || []; await fetchProfiles(L.map(r => r.user_id)); feed.innerHTML = '';
+      if (!L.length) { feed.append(el('div', { class: 'hint' }, 'Пока никто не ответил — будь первым 🔥')); return; }
+      feed.append(el('div', { class: 'set-title' }, '👀 Ответы · ' + L.length));
+      L.forEach(r => { const p = profiles.get(r.user_id) || {}; feed.append(el('div', { class: 'ch-ans' }, el('div', { class: 'ch-h', onclick: () => { close(); setTimeout(() => openProfile(r.user_id), 50); } }, avatar(p.display_name, p.avatar_url, 30), el('b', {}, p.display_name || '…'), el('small', {}, hm(new Date(r.created_at)))), r.image_url ? el('img', { src: r.image_url, alt: '', loading: 'lazy', onclick: () => viewImage(r.image_url) }) : null, r.body ? el('div', { class: 'ch-t' }, linkify(r.body)) : null)); });
+    };
+    s.append(el('div', { class: 'ch-hero' }, el('div', { class: 'ch-e' }, e), el('small', {}, 'Челлендж дня · ' + new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })), el('h3', {}, t)), mineBox, feed);
+    drawMine(); loadFeed();
+  });
+}
+
+/* ---------- 5. public profile page ---------- */
+async function publicProfilePage(un) {
+  un = String(un || '').replace(/^@/, '').trim(); if (!un) return;
+  const { data: p, error } = await sb.rpc('public_profile', { un });
+  const ov = el('div', { class: 'pub-pg' }); document.body.append(ov);
+  if (error || !p) { ov.append(el('div', { class: 'pub-card' }, el('div', { style: 'font-size:50px' }, '🤷'), el('h2', {}, 'Профиль не найден'), el('p', {}, '@' + un + ' нет в Viks или страница скрыта'), el('button', { class: 'btn', onclick: () => ov.remove() }, 'Зарегистрироваться в Viks'))); return; }
+  const cover = p.cover_url ? el('div', { class: 'pub-cover', style: `background-image:url(${p.cover_url})` }) : el('div', { class: 'pub-cover def' });
+  const vb = p.vibe && (p.vibe.text || p.vibe.emoji) ? el('div', { class: 'pub-vibe' }, (p.vibe.emoji || '✨') + ' ' + (p.vibe.text || '')) : null;
+  ov.append(el('div', { class: 'pub-bg' }), el('div', { class: 'pub-card' }, cover,
+    el('div', { class: 'pub-av' }, avatar(p.display_name, p.avatar_url, 108)),
+    el('h2', { class: p.name_fx ? 'nfx nfx-' + p.name_fx : '', style: p.name_color ? 'color:' + p.name_color : '' }, p.display_name || un, p.premium ? el('span', { class: 'pub-prem' }, '✦') : null, p.emoji_status ? el('span', { style: 'margin-left:6px' }, p.emoji_status) : null),
+    el('div', { class: 'pub-un' }, '@' + p.username), p.bio ? el('p', { class: 'pub-bio' }, p.bio) : null, vb,
+    el('div', { class: 'pub-since' }, '💜 В Viks с ' + new Date(p.since).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })),
+    el('button', { class: 'btn pub-go', onclick: () => { try { localStorage.setItem('viks-open-u', p.username); } catch {} ov.classList.add('out'); setTimeout(() => ov.remove(), 300); } }, '💬 Написать в Viks'),
+    el('small', { class: 'pub-foot' }, 'Viks — мессенджер, в котором красиво. Регистрация за 20 секунд')));
+}
+function myPageLink() { return location.origin + location.pathname.replace(/[^/]*$/, '') + '@' + encodeURIComponent(me.username); }
+function myPageSheet() {
+  sheet((s, close) => {
+    const link = myPageLink(); let on = me.public_page !== false;
+    const sw = el('div', { class: 'sw' + (on ? ' on' : '') });
+    s.append(el('h3', {}, '🌐 Профиль-сайт'), el('div', { class: 'hint', style: 'margin:-6px 0 10px' }, 'Открывается у любого человека — даже без Viks. Кнопка «Написать» ведёт прямо к тебе в чат'),
+      el('div', { class: 'pub-link', onclick: async () => { try { await navigator.clipboard.writeText(link); toast('Ссылка скопирована 📋'); } catch { toast(link); } } }, link),
+      el('div', { style: 'display:flex;gap:8px;margin:10px 0' }, el('button', { class: 'btn', style: 'flex:1', onclick: async () => { try { await navigator.share({ title: me.display_name + ' в Viks', url: link }); } catch { try { await navigator.clipboard.writeText(link); toast('Ссылка скопирована 📋'); } catch {} } } }, '📤 Поделиться'), el('button', { class: 'btn ghost', style: 'flex:1', onclick: () => window.open(link, '_blank') }, '👀 Посмотреть')),
+      el('div', { class: 'set-group' }, el('div', { class: 'set-row', onclick: async () => { on = !on; sw.classList.toggle('on', on); const { error } = await sb.from('profiles').update({ public_page: on }).eq('id', me.id); if (error) { on = !on; sw.classList.toggle('on', on); toast('Не вышло'); return; } me.public_page = on; toast(on ? 'Страница открыта всем' : 'Страница скрыта'); } }, el('div', { class: 'ic', style: 'background:#22c55e33' }, '👁'), el('div', { class: 'tx' }, el('b', {}, 'Показывать страницу'), el('small', {}, 'Имя, аватар, био и вайб — без статуса «в сети»')), sw)));
+  });
+}
+(() => { // pending "write to" after registration/login
+  const t = setInterval(() => { if (!me) return; let u = null; try { u = localStorage.getItem('viks-open-u'); } catch {} clearInterval(t); if (!u) return; try { localStorage.removeItem('viks-open-u'); } catch {} if (u !== me.username) setTimeout(() => openByUsername(u), 1200); }, 800);
+  setTimeout(() => clearInterval(t), 120000);
+})();
+
+/* ---------- 6. night talk ---------- */
+const isNightHour = () => { const h = new Date().getHours(); return h >= 0 && h < 5; };
+let nightAmb = null;
+function nightAmbient(on) {
+  if (!on) { if (nightAmb) { const a = nightAmb; nightAmb = null; try { a.g.gain.setTargetAtTime(0, a.ac.currentTime, .6); setTimeout(() => { try { a.nodes.forEach(n => n.stop && n.stop()); a.ac.close(); } catch {} }, 2500); } catch {} } return; }
+  if (nightAmb) return;
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(), g = ac.createGain(); g.gain.value = 0; g.connect(ac.destination); g.gain.setTargetAtTime(.5, ac.currentTime, 1.5);
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(g);
+    const nodes = [];
+    const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0); let last = 0; for (let i = 0; i < len; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+    const rain = ac.createBufferSource(); rain.buffer = buf; rain.loop = true; const rg = ac.createGain(); rg.gain.value = .22; rain.connect(rg); rg.connect(lp); rain.start(); nodes.push(rain);
+    const CH = [[220, 277.2, 329.6, 415.3], [196, 246.9, 293.7, 370], [174.6, 220, 261.6, 329.6], [196, 246.9, 311.1, 392]]; let ci = 0;
+    const pad = () => { if (!nightAmb) return; const t = ac.currentTime; CH[ci++ % CH.length].forEach((f, k) => { const o = ac.createOscillator(), og = ac.createGain(); o.type = k ? 'sine' : 'triangle'; o.frequency.value = f / 2; o.detune.value = (Math.random() - .5) * 8; og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(.05, t + 2.5); og.gain.linearRampToValueAtTime(0, t + 8); o.connect(og); og.connect(lp); o.start(t); o.stop(t + 8.2); });
+      if (Math.random() < .7) { const o = ac.createOscillator(), og = ac.createGain(), f = CH[(ci - 1) % CH.length][Math.floor(Math.random() * 4)] * 2; o.type = 'sine'; o.frequency.value = f; og.gain.setValueAtTime(0, t + 1); og.gain.linearRampToValueAtTime(.035, t + 1.05); og.gain.exponentialRampToValueAtTime(.0001, t + 3.5); o.connect(og); og.connect(g); o.start(t + 1); o.stop(t + 3.6); }
+      nightAmb.tm = setTimeout(pad, 6500); };
+    nightAmb = { ac, g, nodes }; pad();
+  } catch { toast('Звук не запустился'); }
+}
+function nightApply() {
+  const on = !!(current && settings.nightTalk !== false && isNightHour() && !isSecretLock());
+  main.classList.toggle('night', on);
+  let sky = main.querySelector('.nsky'), chip = main.querySelector('.nchip');
+  if (!on) { sky?.remove(); chip?.remove(); if (nightAmb) nightAmbient(false); return; }
+  if (!sky) { sky = el('div', { class: 'nsky' }, el('i', { class: 'moon' }), el('i', { class: 'st1' }), el('i', { class: 'st2' }), el('i', { class: 'shoot' })); main.prepend(sky); }
+  if (!chip) { chip = el('div', { class: 'nchip' }, el('span', {}, '🌙 Ночной разговор'), el('button', { onclick: e => { e.stopPropagation(); const b = e.currentTarget; nightAmbient(!nightAmb); b.textContent = nightAmb ? '🔊' : '🎵'; b.classList.toggle('on', !!nightAmb); } }, nightAmb ? '🔊' : '🎵')); main.append(chip); }
+}
+const isSecretLock = () => false;
+const _applyChatTheme243 = applyChatTheme;
+applyChatTheme = function (chatId) { _applyChatTheme243(chatId); setTimeout(nightApply, 0); };
+setInterval(() => { if (current) nightApply(); }, 60000);
+
+/* ---------- 7. anniversaries ---------- */
+let annivMap = new Map(), annivDay = null;
+function annivLabel(created) {
+  const c = new Date(created), n = new Date(); const c0 = new Date(c.getFullYear(), c.getMonth(), c.getDate()), n0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  const days = Math.round((n0 - c0) / 864e5); if (days <= 0) return null;
+  if (days === 100) return ['100 дней', '💯', days]; if (days === 500) return ['500 дней', '🎊', days]; if (days === 1000) return ['1000 дней', '👑', days];
+  if (c.getDate() !== n.getDate()) return null;
+  const months = (n.getFullYear() - c.getFullYear()) * 12 + n.getMonth() - c.getMonth();
+  if (months === 1) return ['Месяц', '🌱', days]; if (months === 6) return ['Полгода', '🌟', days];
+  if (months > 0 && months % 12 === 0) { const y = months / 12; return [y + ' ' + plural(y, 'год', 'года', 'лет'), '🎉', days]; }
+  return null;
+}
+async function annivLoad() {
+  if (settings.anniv === false || !me || annivDay === kstDay()) return; annivDay = kstDay();
+  const dms = chats.filter(c => !c.is_group && c.peer_id && !isBotId(c.peer_id) && !c.saved).map(c => c.chat_id); if (!dms.length) return;
+  const { data } = await sb.from('chats').select('id,created_at').in('id', dms.slice(0, 300));
+  annivMap = new Map(); (data || []).forEach(r => { const l = annivLabel(r.created_at); if (l) annivMap.set(r.id, { label: l[0], e: l[1], days: l[2], created: r.created_at }); });
+  if (annivMap.size) renderChats();
+}
+const _renderChats243 = renderChats;
+renderChats = function () {
+  _renderChats243();
+  annivMap.forEach((a, cid) => { const n = document.querySelector(`#chatList .row[data-cid="${cid}"] .name`); if (n && !n.querySelector('.anv-ic')) n.append(el('span', { class: 'anv-ic', title: a.label }, a.e)); });
+};
+function annivPopup(c, a) {
+  const key = 'viks-anv-' + c.chat_id + '-' + a.label; try { if (localStorage.getItem(key)) return; localStorage.setItem(key, 1); } catch {}
+  const p = profiles.get(c.peer_id) || {};
+  playEffect && playEffect('confetti');
+  sheet(async (s, close) => {
+    const stats = el('div', { class: 'anv-stats' }, el('div', { class: 'hint' }, '…'));
+    s.append(el('div', { class: 'anv' }, el('div', { class: 'anv-avs' }, avatar(me.display_name, me.avatar_url, 64), el('span', {}, a.e), avatar(p.display_name, p.avatar_url, 64)),
+      el('h2', {}, a.label + ', как вы общаетесь!'), el('small', {}, 'Ты и ' + (p.display_name || c.title) + ' · с ' + new Date(a.created).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })), stats,
+      el('button', { class: 'btn', onclick: async () => { close(); await sb.from('messages').insert({ chat_id: c.chat_id, sender_id: me.id, body: '🎉anniv:' + a.label + '|' + a.days }); } }, '🎉 Поздравить ' + (p.display_name || '').split(' ')[0]),
+      el('button', { class: 'btn ghost', style: 'margin-top:8px', onclick: () => { close(); setTimeout(() => ourStory(c), 50); } }, '📖 Наша история')));
+    try { const { data } = await sb.rpc('chat_story', { c: c.chat_id }); stats.innerHTML = ''; if (data) stats.append(el('div', {}, el('b', {}, fmtNum(data.total || 0)), el('small', {}, 'сообщений')), el('div', {}, el('b', {}, fmtNum(data.photos_n || 0)), el('small', {}, 'фото')), el('div', {}, el('b', {}, String(a.days)), el('small', {}, plural(a.days, 'день', 'дня', 'дней')))); } catch { stats.innerHTML = ''; }
+  });
+}
+function annivCard(m) {
+  const [label, days] = m.body.slice(7).split('|');
+  return el('div', { class: 'anv-card', onclick: e => { e.stopPropagation(); playEffect && playEffect('confetti'); } }, el('div', { class: 'anv-e' }, '🎉'), el('b', {}, label + ' вместе в Viks!'), el('small', {}, (+days || 0) + ' ' + plural(+days || 0, 'день', 'дня', 'дней') + ' общения 💜'));
+}
+const _openChat243 = openChat;
+openChat = async function (chatId) {
+  const r = await _openChat243(chatId);
+  const a = annivMap.get(chatId), c = chats.find(x => x.chat_id === chatId); if (a && c) setTimeout(() => annivPopup(c, a), 900);
+  return r;
+};
+setTimeout(() => { const t = setInterval(() => { if (me && chats && chats.length) { clearInterval(t); annivLoad(); } }, 1500); }, 3000);
+setInterval(annivLoad, 30 * 60e3);
+
 /* ref capture */
 (() => { try { const q = new URLSearchParams(location.search), r = q.get('ref') || q.get('u'); if (r && !localStorage.getItem('viks-ref')) localStorage.setItem('viks-ref', r); } catch {} })();
 /* ================= BOOT ================= */
 (async () => {
   checkUpdate();
   const { data } = await sb.auth.getSession();
-  if (!data.session) { $('#auth').classList.remove('hidden'); document.documentElement.classList.remove('prelock'); }
+  if (!data.session) { $('#auth').classList.remove('hidden'); document.documentElement.classList.remove('prelock'); const pu = new URLSearchParams(location.search).get('u') || new URLSearchParams(location.search).get('p'); if (pu) publicProfilePage(pu); }
 })();
 </script>
 </body>
